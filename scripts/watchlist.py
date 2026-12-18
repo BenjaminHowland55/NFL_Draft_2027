@@ -38,6 +38,10 @@ URLS = {"Tankathon": "https://www.tankathon.com/nfl/big_board",
 FULL = ["Tankathon", "NFL SE Show"]
 PARTIAL = ["Jordan Reid (ESPN)"]
 EXCLUDE = {"brendan sorsby"}  # not draft-eligible (gambling suspension)
+# Announced they're returning to school for 2027 (players who haven't decided stay on the list).
+RETURNING = {"dante moore": "Oregon, Dec 14, 2026", "lanorris sellers": "South Carolina, Dec 14, 2026",
+             "leroy harris": "Kansas, Nov 27, 2026", "fluff bothwell": "Mississippi State, Nov 18, 2026"}
+EXCLUDE |= set(RETURNING)
 NAME_FIX = {"Mi'Qui. Humphrey-Grace": "Mi'Quise Humphrey-Grace"}
 GROUP = {"QB": "QB", "RB": "RB", "WR": "WR", "TE": "TE", "OT": "OT", "IOL": "IOL", "G": "IOL", "C": "IOL",
          "OG": "IOL", "OC": "IOL", "OT/IOL": "OT", "EDGE": "EDGE", "Edge": "EDGE", "DE": "EDGE", "OLB": "EDGE",
