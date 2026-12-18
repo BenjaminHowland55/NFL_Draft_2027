@@ -101,6 +101,39 @@ def read_seshow(path):
     return rows
 
 
+ROSTER_ALIAS = {"Tae Johnson": "Brauntae Johnson", "OJ Frederique Jr.": "Romanas Frederique Jr.",
+                "Mi'Quise Humphrey-Grace": "Miquise Humphrey-Grace"}
+
+
+def measurements():
+    """name key -> [(team, height in inches, weight)] from the 2026 CFBD rosters cached by scripts/years_cfbd.py.
+    These are the school-listed numbers."""
+    out = {}
+    for div in ("fbs", "fcs"):
+        path = SOURCES_DIR / "cfbd_cache" / f"roster_2026_{div}.json"
+        if not path.exists():
+            print("missing", path.name, "(run scripts/years_cfbd.py once to cache rosters)")
+            continue
+        for r in json.loads(path.read_text(encoding="utf-8")):
+            if r.get("height") and r.get("weight"):
+                k = key(f"{r.get('firstName') or ''} {r.get('lastName') or ''}")
+                out.setdefault(k, []).append((r["team"], r["height"], r["weight"]))
+    return out
+
+
+def size_for(name, school, rosters):
+    cands = rosters.get(key(name)) or rosters.get(key(ROSTER_ALIAS.get(name, "")), [])
+    s = school_key(school).replace("state", "st")
+    hit = [c for c in cands if s and (s in school_key(c[0]).replace("state", "st")
+                                      or school_key(c[0]).replace("state", "st") in s)]
+    if not hit and len(cands) == 1:
+        hit = cands
+    if not hit:
+        return None, None
+    _team, h, w = hit[0]
+    return f"{h // 12}'{h % 12}\"", w
+
+
 def combine(src):
     length = {k: len(v) for k, v in src.items()}
     players = {}
@@ -171,13 +204,20 @@ def main():
     shown = {p["name"] for p in board} | {p["name"] for v in positions.values() for p in v}
     missing = sorted(n for n in shown if not yrs.get(n))
     print("no years in college:", missing)
+    rosters = measurements()
+    size = {}
+    for p in board + [p for v in positions.values() for p in v]:
+        size[p["name"]] = size_for(p["name"], p["school"], rosters)
+    print("no height/weight:", sorted(n for n, (h, _w) in size.items() if not h))
 
     site = {"year": 2027, "as_of": meta["as_of"],
             "sources": [{"name": n, "url": URLS[n]} for n in src],
             "board": [{"rank": p["cons"], "name": p["name"], "group": p["group"], "school": p["school"],
-                       "boards": len(p["ranks"]), "yr": yrs.get(p["name"])} for p in board],
+                       "boards": len(p["ranks"]), "yr": yrs.get(p["name"]),
+                       "ht": size[p["name"]][0], "wt": size[p["name"]][1]} for p in board],
             "positions": {g: [{"pos_rank": i, "name": p["name"], "school": p["school"], "rank": p["cons"],
-                               "on_board": p["cons"] <= BOARD_N, "yr": yrs.get(p["name"])}
+                               "on_board": p["cons"] <= BOARD_N, "yr": yrs.get(p["name"]),
+                               "ht": size[p["name"]][0], "wt": size[p["name"]][1]}
                               for i, p in enumerate(v, 1)] for g, v in positions.items()}}
     OUT_JSON.write_text(json.dumps(site, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -185,15 +225,15 @@ def main():
     ws = wb.active
     ws.title = "Big Board"
     names = list(src)
-    ws.append(["Rank", "Player", "Pos", "School", "Yr", "Avg"] + names)
+    ws.append(["Rank", "Player", "Pos", "School", "Yr", "Ht", "Wt", "Avg"] + names)
     for p in board:
-        ws.append([p["cons"], p["name"], p["group"], p["school"], yrs.get(p["name"]), round(p["avg"], 1)]
+        ws.append([p["cons"], p["name"], p["group"], p["school"], yrs.get(p["name"]), *size[p["name"]], round(p["avg"], 1)]
                   + [p["ranks"].get(s) for s in names])
     for g, v in positions.items():
         w = wb.create_sheet(g)
-        w.append(["Pos rank", "Player", "School", "Yr", "Overall", "On big board"])
+        w.append(["Pos rank", "Player", "School", "Yr", "Ht", "Wt", "Overall", "On big board"])
         for i, p in enumerate(v, 1):
-            w.append([i, p["name"], p["school"], yrs.get(p["name"]), p["cons"], "yes" if p["cons"] <= BOARD_N else "depth"])
+            w.append([i, p["name"], p["school"], yrs.get(p["name"]), *size[p["name"]], p["cons"], "yes" if p["cons"] <= BOARD_N else "depth"])
     w = wb.create_sheet("Sources")
     w.append([f"2027 consensus watch list, as of {meta['as_of']}. Equal-weight average of the boards below."])
     w.append([])

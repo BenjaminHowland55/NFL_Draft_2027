@@ -87,6 +87,7 @@
     {{ body_text(s.body) }}
   </section>
   {% endfor %}
+  {% if r.games %}<p class="games-watched"><span>Games watched</span> {{ r.games }}</p>{% endif %}
 
   {% if r.traits %}
   <div class="card-row cols-{{ r.traits|length }}">
@@ -99,7 +100,27 @@
   </div>
   {% endif %}
 
-  {% if others %}
+  {% if r.format == '2027' %}
+  {# 2027 templates: position categories (or wins / struggles / fit) two to a row; injury notes last, full width #}
+  {% set extra = others|selectattr('title', 'equalto', 'Injury / Character')|list %}
+  {% set main = others|rejectattr('title', 'equalto', 'Injury / Character')|list %}
+  {% if main %}
+  <div class="card-row cols-2">
+    {% for s in main %}
+    <section class="panel card {% if s.title == 'How He Wins' %}is-plus{% elif s.title == 'Where He Struggles' %}is-minus{% endif %}{% if loop.last and loop.length is odd %} span-2{% endif %}">
+      <h3 class="block-title">{{ s.title }}</h3>
+      {{ body_text(s.body) }}
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for s in extra %}
+  <section class="panel card">
+    <h3 class="block-title">{{ s.title }}</h3>
+    {{ body_text(s.body) }}
+  </section>
+  {% endfor %}
+  {% elif others %}
   <div class="card-row cols-{{ others|length }}">
     {% for s in others %}
     <section class="panel card {% if s.title.lower().startswith('strength') %}is-plus{% elif s.title.lower().startswith('weak') %}is-minus{% endif %}">

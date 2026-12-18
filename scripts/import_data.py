@@ -221,12 +221,63 @@ def parse_combine(table):
     return [{"label": l, "value": values[i] if i < len(values) else ""} for i, l in enumerate(labels) if l]
 
 
+def template_text():
+    """Prompt text printed in the 2027 templates (gray hints, scale key, placeholders): not the scout's words."""
+    import make_report_templates as t
+    out = {"Grading scale", "Opponent (year), Opponent (year), ...", "Injury history, durability, off-field notes"}
+    out |= {f"{rng}   {rnd}" for rng, rnd in t.SCALE}
+    for pos, cats in t.CATEGORIES.items():
+        out |= {hint for _, hint in cats}
+        out.add(f"Look at: {t.LOOK_FOR[pos]}")
+        out.add(t.FIT[pos])
+    return out
+
+
+def parse_report_2027(d, report):
+    """2027 templates (scripts/make_report_templates.py, layouts A and C). Template prompts are dropped."""
+    skip = template_text()
+    report["format"] = "2027"
+    tables = d.tables
+    for t in tables[1:]:
+        cells = unique_cells(t.rows[0])
+        first = " ".join(texts(cells[0]))
+        if first.startswith("Games watched"):
+            games = first.split(":", 1)[1].strip() if ":" in first else ""
+            report["games"] = None if games in skip or not games else games
+            continue
+        if first.startswith("40 yd Dash"):
+            report["combine"] = parse_combine(t)
+            continue
+        for c in cells:
+            paras = [p for p in c.paragraphs if p.text.strip() and p.text.strip() not in skip]
+            if not paras:
+                continue
+            title = paras[0].text.strip()
+            body = [{"text": p.text.strip(), "bullet": is_list(p)} for p in paras[1:]]
+            if title == "Grade":
+                vals = [b["text"] for b in body]
+                value = vals[0] if vals and vals[0] != "0.00" else None
+                note = " ".join(v for v in vals[1:] if v != "Round") or None
+                report["grades"].append({"label": "Grade", "value": value, "note": note})
+                continue
+            s = {"title": title.rstrip(":").strip(), "raw_title": title, "body": body}
+            (report["traits"] if title in ("Frame", "Athleticism", "Strength") else report["sections"]).append(s)
+    # Boxes left empty aren't shown.
+    report["traits"] = [s for s in report["traits"] if s["body"]]
+    report["sections"] = [s for s in report["sections"] if s["body"]]
+    return skip
+
+
 def parse_report(path):
     d = docx.Document(str(path))
     tables = d.tables
     report = {"sections": [], "traits": [], "profiles": [], "combine": [], "grades": [], "notes": []}
 
     first_row = [" ".join(texts(c)) for c in unique_cells(tables[1].rows[0])]
+    if first_row and first_row[0].startswith("Games watched"):
+        skip = parse_report_2027(d, report)
+        verify_report(d, report, path, skip | {"0.00", "Round"})
+        return report
     if first_row and first_row[0].startswith("Frame"):
         # 2026 format: Frame/Athleticism/Strength, then Strengths/Summary/Weaknesses
         report["format"] = "2026"
@@ -270,9 +321,16 @@ def parse_report(path):
     return report
 
 
-def verify_report(d, report, path):
-    """Every non-empty paragraph outside the header table must appear in the output."""
-    out = []
+def verify_report(d, report, path, template=frozenset()):
+    """Every non-empty paragraph outside the header table must appear in the output
+    (except the 2027 templates' own prompt text, and titles of boxes left empty)."""
+    out = list(template)
+    if report.get("format") == "2027":
+        out.append(" ".join(texts(unique_cells(d.tables[1].rows[0])[0])))  # games line, parsed whole
+        out += ["Games watched:", "Frame", "Athleticism", "Strength", "Summary", "Injury / Character", "Grade"]
+        import make_report_templates as t
+        out += [title for cats in t.CATEGORIES.values() for title, _ in cats]
+        out += ["How He Wins", "Where He Struggles", "Scheme Fit & NFL Role"]
     for s in report["traits"] + report["sections"]:
         out.append(s["raw_title"])
         out.extend(b["text"] for b in s["body"])
