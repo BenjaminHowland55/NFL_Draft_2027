@@ -2,7 +2,7 @@ import json
 import re
 from pathlib import Path
 
-from flask import Flask, abort, redirect, render_template, request, url_for
+from flask import Flask, abort, redirect, render_template, request, send_from_directory, url_for
 
 # Static files live in public/ so Vercel's CDN serves them; Flask serves the
 # same folder at /static when running locally.
@@ -288,6 +288,12 @@ def player_page(year, slug):
         "player.html", year=year, section="reports", player=player,
         cols=available_columns(data["players"]),
     )
+
+
+@app.route("/favicon.ico")
+def favicon():
+    # On Vercel, public/favicon.ico is served directly; this covers running locally.
+    return send_from_directory(Path(app.static_folder).parent, "favicon.ico")
 
 
 @app.route("/about")
