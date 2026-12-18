@@ -565,6 +565,13 @@ a.position:hover {
   border-bottom-color: currentColor;
 }
 
+/* Watch list: names with a scouting report are links (accent color + underline, so they read as links without hover) */
+.player-cell a.wl-report {
+  color: var(--accent);
+  border-bottom-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.player-cell a.wl-report:hover { border-bottom-color: currentColor; }
+
 .muted { color: var(--muted); }
 .strong { font-weight: 600; }
 

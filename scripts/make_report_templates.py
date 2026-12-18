@@ -23,7 +23,7 @@ TEST_FONT = "Amasis MT Pro Black"
 HINT = RGBColor(0x8A, 0x8A, 0x8A)
 WIDTH = 7.5  # inches between the 0.5" margins
 
-SCALE = [("8.00-9.00", "1st Round"), ("7.00-8.00", "2nd Round"), ("6.00-7.00", "3rd Round"),
+SCALE = [("8.00-9.99", "1st Round"), ("7.00-8.00", "2nd Round"), ("6.00-7.00", "3rd Round"),
          ("5.00-6.00", "4th Round"), ("4.00-5.00", "5th Round"), ("3.00-4.00", "6th Round"),
          ("2.00-3.00", "7th Round"), ("0-2.00", "UDFA")]
 

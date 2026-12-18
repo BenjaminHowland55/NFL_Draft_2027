@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from flask import Flask, abort, redirect, render_template, request, url_for
@@ -51,6 +52,7 @@ def load_year(year):
     # Grade range of the class, for the grade meters (each year uses its own scale)
     grades = [g for g in (p.get("grade") for p in data["players"]) if g is not None]
     data["grade_range"] = (min(grades), max(grades)) if grades else (0, 1)
+    data["grade_count"] = len(grades)
     return data
 
 
@@ -82,6 +84,12 @@ def year_data(year):
     return DATA.get(year)
 
 
+def ranked_data(year):
+    """The year's data for the big board and rankings pages (None while it only holds reports)."""
+    data = year_data(year)
+    return None if data and data.get("reports_only") else data
+
+
 # Class as written in the workbooks -> years in college + eligibility class.
 # 2024 is already in this form ("3JR"); 2025 on uses "Jr." / "RS Sr." etc.
 CLASS_YEARS = {"FR": ("FR", 1), "SO": ("SO", 2), "JR": ("JR", 3), "SR": ("SR", 4)}
@@ -92,6 +100,8 @@ def format_class(value):
     if not value:
         return ""
     v = str(value).strip()
+    if re.fullmatch(r"\d+(st|nd|rd|th)", v):
+        return f"{v} year"  # watch list's years in college (2027 before the workbook exists)
     if v[:1].isdigit():
         return v.upper()
     redshirt = v.upper().startswith("RS")
@@ -112,8 +122,8 @@ def format_grade(value, places=2):
 def grade_position(year, value):
     """Where a grade sits within that year's class, as a 0-100 percentage."""
     data = DATA.get(year)
-    if not data or value is None:
-        return None
+    if not data or value is None or data["grade_count"] < 5:
+        return None  # too few graded players for a class comparison (e.g. early in the season)
     lo, hi = data["grade_range"]
     if hi <= lo:
         return 50
@@ -181,7 +191,7 @@ def index():
 @app.route("/<int:year>")
 @app.route("/<int:year>/big-board")
 def big_board(year):
-    data = year_data(year)
+    data = ranked_data(year)
     return render_template("big_board.html", year=year, section="big_board", data=data)
 
 
@@ -196,13 +206,15 @@ def watch_list(year):
     if view != "ALL" and view not in wl["positions"]:
         view = "ALL"
     rows = wl["board"] if view == "ALL" else wl["positions"][view]
+    data = DATA.get(year)
+    report_slugs = {p["name"]: p["slug"] for p in (data["players"] if data else []) if p.get("reports")}
     return render_template("watch_list.html", year=year, section="watch_list", wl=wl, view=view, rows=rows,
-                           positions=list(wl["positions"]))
+                           positions=list(wl["positions"]), report_slugs=report_slugs)
 
 
 @app.route("/<int:year>/rankings")
 def rankings(year):
-    data = year_data(year)
+    data = ranked_data(year)
     return render_template(
         "rankings.html", year=year, section="rankings", data=data,
         positions=POSITIONS, groups=players_by_position(data),
@@ -211,7 +223,7 @@ def rankings(year):
 
 @app.route("/<int:year>/rankings/<pos>")
 def position_page(year, pos):
-    data = year_data(year)
+    data = ranked_data(year)
     pos = pos.upper()
     if not data or pos not in POSITIONS:
         abort(404)

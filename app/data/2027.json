@@ -1,0 +1,186 @@
+{
+ "year": 2027,
+ "reports_only": true,
+ "tiers": [],
+ "big_board": [],
+ "players": [
+  {
+   "name": "Jeremiah Smith",
+   "slug": "jeremiah-smith",
+   "group": "WR",
+   "position": "WR",
+   "school": "Ohio State",
+   "class": "3rd",
+   "height": "6'4\"",
+   "weight": 222,
+   "grade": 9.89,
+   "reports": [
+    {
+     "sections": [
+      {
+       "title": "How He Wins",
+       "raw_title": "How He Wins",
+       "body": [
+        {
+         "text": "Displays a strong, quick release with no wasted movement.  He gets vertical very quickly.",
+         "bullet": true
+        },
+        {
+         "text": "Incredibly large hands, displays the ability to pluck the ball out of the air with ease",
+         "bullet": true
+        },
+        {
+         "text": "Exceptional ability to bring the ball in through traffic. He has excellent focus and hands.",
+         "bullet": true
+        },
+        {
+         "text": "Excellent at using leverage throughout the route to fool the defender",
+         "bullet": true
+        },
+        {
+         "text": "Excellent route runner with clean cuts and good change of direction",
+         "bullet": true
+        },
+        {
+         "text": "Displays excellent top speed and vertical ability",
+         "bullet": true
+        },
+        {
+         "text": "Strong and hard to take down with the ball in his hands",
+         "bullet": true
+        }
+       ]
+      },
+      {
+       "title": "Where He Struggles",
+       "raw_title": "Where He Struggles",
+       "body": [
+        {
+         "text": "Can afford to come back to the quarterback a little more. Runs his routes excellently and correctly but needs to work on adjusting to underthrows and help plays",
+         "bullet": true
+        },
+        {
+         "text": "While good after the catch, he is not as much of a space creator or as shifty as some of the top receivers currently.",
+         "bullet": true
+        },
+        {
+         "text": "Good blocker but could add even more effort",
+         "bullet": true
+        }
+       ]
+      },
+      {
+       "title": "Scheme Fit & NFL Role",
+       "raw_title": "Scheme Fit & NFL Role",
+       "body": [
+        {
+         "text": "Prototypical X Receiver with the ability to be a big slot in some alignments. Extremely talented and versatile player who can win against man and zone coverage.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Summary",
+       "raw_title": "Summary",
+       "body": [
+        {
+         "text": "Jeremiah Smith is a freakish, talented receiver from Ohio State. He has fantastic height, weight, and length, and he displays phenomenal ability as a receiver. As a route runner, he uses leverage well and is especially talented at winning vertically. He has sharp cuts and finds open zones against zone coverage. He has excellent hand size and uses his hands to catch the ball. He is great in contested situations and has the strength to play through them. After the catch, he is difficult to take down and he constantly displays explosiveness. He is not quite as shifty as some smaller guys, but for his size his agility is excellent. He will be an alpha X receiver type in the NFL, with versatility to move around. Whoever gets his talent will keep him for his entire career, as he is simply too talented to let go of.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Injury / Character",
+       "raw_title": "Injury / Character",
+       "body": [
+        {
+         "text": "2025 Quad Strain (missed one game)",
+         "bullet": true
+        },
+        {
+         "text": "Excellent Character",
+         "bullet": true
+        },
+        {
+         "text": "Heisman Winner",
+         "bullet": true
+        }
+       ]
+      }
+     ],
+     "traits": [
+      {
+       "title": "Frame",
+       "raw_title": "Frame",
+       "body": [
+        {
+         "text": "Long frame with excellent arm length and long strides. Compact, built player with good height and weight.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Athleticism",
+       "raw_title": "Athleticism",
+       "body": [
+        {
+         "text": "Freak athlete with incredible blend of size and speed. He is a powerful mover, can get up to speed very quickly.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Strength",
+       "raw_title": "Strength",
+       "body": [
+        {
+         "text": "Strong, powerful player who is tough to take down. He displays strength in all facets of his game. Has displayed strong blocking ability.",
+         "bullet": false
+        }
+       ]
+      }
+     ],
+     "profiles": [],
+     "combine": [
+      {
+       "label": "40 yd Dash",
+       "value": ""
+      },
+      {
+       "label": "Vertical",
+       "value": ""
+      },
+      {
+       "label": "Broad",
+       "value": ""
+      },
+      {
+       "label": "Bench",
+       "value": ""
+      },
+      {
+       "label": "Shuttle",
+       "value": ""
+      },
+      {
+       "label": "3-Cone",
+       "value": ""
+      }
+     ],
+     "grades": [
+      {
+       "label": "Grade",
+       "value": "9.89",
+       "note": "Round 1"
+      }
+     ],
+     "notes": [],
+     "format": "2027",
+     "games": "Iowa (2026), Oregon (2026)",
+     "label": null,
+     "source_file": "WR/Jeremiah Smith.docx"
+    }
+   ]
+  }
+ ]
+}

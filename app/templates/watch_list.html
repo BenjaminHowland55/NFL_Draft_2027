@@ -2,6 +2,12 @@
 
 {% block title %}{{ year }} Watch List · Ben's Big Board{% endblock %}
 
+{% macro name_cell(p) -%}
+  {%- if p.name in report_slugs -%}
+  <a class="wl-report" href="{{ url_for('player_page', year=year, slug=report_slugs[p.name]) }}" title="Read my scouting report">{{ p.name }}</a>
+  {%- else %}{{ p.name }}{% endif -%}
+{%- endmacro %}
+
 {% block content %}
 <section class="page-head">
   <h1>{{ year }} Watch List</h1>
@@ -36,7 +42,7 @@
         <tr>
           {% if view == 'ALL' %}
           <td class="num rank">{{ p.rank }}</td>
-          <td class="player-cell">{{ p.name }}</td>
+          <td class="player-cell">{{ name_cell(p) }}</td>
           <td>{{ p.group }}</td>
           <td class="muted">{{ p.school }}</td>
           <td class="muted">{{ p.yr or '—' }}</td>
@@ -44,7 +50,7 @@
           <td class="num muted">{{ p.wt or '—' }}</td>
           {% else %}
           <td class="num rank">{{ p.pos_rank }}</td>
-          <td class="player-cell">{{ p.name }}{% if not p.on_board %} <span class="wl-flag" title="Outside the consensus top {{ wl.board|length }}; on the list for position depth">depth</span>{% endif %}</td>
+          <td class="player-cell">{{ name_cell(p) }}{% if not p.on_board %} <span class="wl-flag" title="Outside the consensus top {{ wl.board|length }}; on the list for position depth">depth</span>{% endif %}</td>
           <td class="muted">{{ p.school }}</td>
           <td class="muted">{{ p.yr or '—' }}</td>
           <td class="num muted">{{ p.ht or '—' }}</td>
@@ -58,6 +64,6 @@
   </div>
   <p class="wl-sources">Consensus of
     {% for s in wl.sources %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{{ ', ' if not loop.last and loop.revindex > 2 }}{{ ' and ' if loop.revindex == 2 }}{% endfor %}
-    (average rank across the boards), as of {{ wl.as_of }}. Heights and weights are school-listed (CollegeFootballData rosters).{% if view != 'ALL' %} Position lists go at least as deep as a typical class is covered here at each position; "depth" marks players outside the consensus top {{ wl.board|length }}.{% endif %}</p>
+    (average rank across the boards), as of {{ wl.as_of }}. Heights and weights are school-listed (CollegeFootballData rosters).{% if report_slugs %} Linked names have my scouting report.{% endif %}{% if view != 'ALL' %} Position lists go at least as deep as a typical class is covered here at each position; "depth" marks players outside the consensus top {{ wl.board|length }}.{% endif %}</p>
 </section>
 {% endblock %}

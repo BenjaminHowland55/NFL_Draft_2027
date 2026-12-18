@@ -34,6 +34,8 @@ SOURCES = {
     2024: {"workbook": DESKTOP / "DRAFT/2024/2024 NFL Draft Prospects.xlsx", "reports": None},
     2025: {"workbook": DESKTOP / "DRAFT/2025/2025 NFL Draft Prospects.xlsx", "reports": DESKTOP / "DRAFT/Scouting Reports"},
     2026: {"workbook": DESKTOP / "2026 Draft/2026 NFL Draft.xlsx", "reports": DESKTOP / "2026 Draft"},
+    # No 2027 workbook yet: header details come from the watch list (scripts/watchlist.py).
+    2027: {"workbook": None, "watchlist": OUT_DIR / "2027_watchlist.json", "reports": DESKTOP / "DRAFT/2027/Scouting Reports"},
 }
 
 POSITION_SHEETS = ["QB", "RB", "WR", "TE", "OT", "IOL", "IDL", "EDGE", "LB", "CB", "SAF"]
@@ -226,6 +228,7 @@ def template_text():
     import make_report_templates as t
     out = {"Grading scale", "Opponent (year), Opponent (year), ...", "Injury history, durability, off-field notes"}
     out |= {f"{rng}   {rnd}" for rng, rnd in t.SCALE}
+    out.add("8.00-9.00   1st Round")  # scale key in templates made before the top was corrected to 9.99
     for pos, cats in t.CATEGORIES.items():
         out |= {hint for _, hint in cats}
         out.add(f"Look at: {t.LOOK_FOR[pos]}")
@@ -366,6 +369,8 @@ def index_reports(root):
     if not root or not Path(root).exists():
         return files
     for p in sorted(Path(root).glob("*/*.docx")):
+        if p.name.startswith("~$"):
+            continue  # Word's lock file while a report is open
         m = VARIANT.match(p.stem)
         name, label = (m.group(1), m.group(2)) if m else (p.stem, None)
         files.setdefault(name_key(name), []).append((label, p))
@@ -440,8 +445,67 @@ def report_files_for(player, files, file_names):
 
 # ---------------------------------------------------------------- build
 
+def build_from_watchlist(year):
+    """Before the year's own workbook exists: one player per report, header details from the watch list."""
+    src = SOURCES[year]
+    wl = json.loads(Path(src["watchlist"]).read_text(encoding="utf-8"))
+    by_name = {}
+    for pos, rows in wl["positions"].items():
+        for r in rows:
+            by_name[name_key(r["name"])] = {**r, "group": pos}
+    files = index_reports(src["reports"])
+    players, notes, seen = [], [], {}
+    for key, found in sorted(files.items()):
+        main = found[0][1]
+        stem = VARIANT.match(main.stem).group(1) if VARIANT.match(main.stem) else main.stem
+        w = by_name.get(key)
+        if w is None:
+            near = near_match(stem, [r["name"] for r in by_name.values()])
+            if near:
+                w = by_name[name_key(near)]
+                notes.append(f"report '{main.name}' matched to watch list '{near}' by near-spelling")
+            else:
+                notes.append(f"report '{main.name}' is not on the watch list (school/size left blank)")
+        reports = []
+        for label, f in found:
+            r = parse_report(f)
+            if label is None and len(found) > 1:
+                label = f.parent.name
+            r["label"] = label
+            r["source_file"] = f"{f.parent.name}/{f.name}"
+            reports.append(r)
+        grade = next((num_text(g["value"]) for g in reports[0]["grades"] if g["label"] == "Grade"), None)
+        folder = main.parent.name
+        name = w["name"] if w else stem
+        base = slugify(name)
+        seen[base] = seen.get(base, 0) + 1
+        players.append({
+            "name": name, "slug": base if seen[base] == 1 else f"{base}-{seen[base]}",
+            "group": folder if folder in POSITION_SHEETS else (w or {}).get("group"),
+            "position": folder if folder in POSITION_SHEETS else (w or {}).get("group"),
+            "school": (w or {}).get("school"), "class": (w or {}).get("yr"),
+            "height": (w or {}).get("ht"), "weight": (w or {}).get("wt"),
+            "grade": grade, "reports": reports,
+        })
+    data = {"year": year, "reports_only": True, "tiers": [], "big_board": [], "players": players}
+    out = OUT_DIR / f"{year}.json"
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[{year}] {len(players)} reports (header details from the watch list) -> {out.relative_to(REPO)}")
+    for n in notes:
+        print(f"[{year}]   {n}")
+    return True
+
+
+def num_text(v):
+    """A grade typed in the report, e.g. '8.45' -> 8.45."""
+    m = re.match(r"\s*(\d+(?:\.\d+)?)", str(v or ""))
+    return float(m.group(1)) if m else None
+
+
 def build_year(year):
     src = SOURCES[year]
+    if src.get("workbook") is None:
+        return build_from_watchlist(year)
     try:
         wb = openpyxl.load_workbook(src["workbook"], data_only=True, read_only=True)
     except PermissionError:
