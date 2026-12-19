@@ -56,7 +56,9 @@
   </div>
 </header>
 
-{% if player.action %}
+{# Big action shots run as a banner; smaller ones (most 2025/2026 pictures) sit at their own size in the Summary #}
+{% set banner = player.action and (player.action_w or 0) >= 900 %}
+{% if banner %}
 <img class="action-shot" src="{{ url_for('static', filename=player.action) }}" alt="{{ player.name }} in uniform" loading="lazy">
 {% endif %}
 
@@ -82,6 +84,7 @@
 {% endif %}
 
 {% for r in player.reports or [] %}
+{% set first_report = loop.first %}
 <article class="report" id="report-{{ loop.index }}">
   {% if player.reports|length > 1 %}
   <h2 class="report-title">{{ r.label }} Report</h2>
@@ -92,6 +95,9 @@
 
   {% for s in summary %}
   <section class="panel report-summary">
+    {% if first_report and player.action and not banner %}
+    <img class="action-inset" src="{{ url_for('static', filename=player.action) }}" alt="{{ player.name }} in uniform" style="width: {{ player.action_w }}px">
+    {% endif %}
     <h3 class="block-title">{{ s.title }}</h3>
     {{ body_text(s.body) }}
   </section>

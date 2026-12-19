@@ -1459,7 +1459,11 @@
    ],
    "rank": 37,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "cam-ward"
+   "slug": "cam-ward",
+   "action": "players/2025/cam-ward-action.webp",
+   "action_w": 356,
+   "headshot": "players/2025/cam-ward-headshot.webp",
+   "logo": "logos/2390.png"
   },
   {
    "name": "Shedeur Sanders",
@@ -1678,7 +1682,11 @@
    ],
    "rank": 60,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "shedeur-sanders"
+   "slug": "shedeur-sanders",
+   "action": "players/2025/shedeur-sanders-action.webp",
+   "action_w": 345,
+   "headshot": "players/2025/shedeur-sanders-headshot.webp",
+   "logo": "logos/38.png"
   },
   {
    "name": "Will Howard",
@@ -1901,7 +1909,11 @@
    ],
    "rank": 71,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "will-howard"
+   "slug": "will-howard",
+   "action": "players/2025/will-howard-action.webp",
+   "action_w": 301,
+   "headshot": "players/2025/will-howard-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Jaxson Dart",
@@ -2120,7 +2132,11 @@
    ],
    "rank": 94,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "jaxson-dart"
+   "slug": "jaxson-dart",
+   "action": "players/2025/jaxson-dart-action.webp",
+   "action_w": 257,
+   "headshot": "players/2025/jaxson-dart-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Jalen Milroe",
@@ -2339,7 +2355,11 @@
    ],
    "rank": 137,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "jalen-milroe"
+   "slug": "jalen-milroe",
+   "action": "players/2025/jalen-milroe-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/jalen-milroe-headshot.webp",
+   "logo": "logos/333.png"
   },
   {
    "name": "Quinn Ewers",
@@ -2558,7 +2578,11 @@
    ],
    "rank": 144,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "quinn-ewers"
+   "slug": "quinn-ewers",
+   "action": "players/2025/quinn-ewers-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/quinn-ewers-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Ashton Jeanty",
@@ -2769,7 +2793,11 @@
    ],
    "rank": 3,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "ashton-jeanty"
+   "slug": "ashton-jeanty",
+   "action": "players/2025/ashton-jeanty-action.webp",
+   "action_w": 268,
+   "headshot": "players/2025/ashton-jeanty-headshot.webp",
+   "logo": "logos/68.png"
   },
   {
    "name": "Omarion Hampton",
@@ -2984,7 +3012,11 @@
    ],
    "rank": 14,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "omarion-hampton"
+   "slug": "omarion-hampton",
+   "action": "players/2025/omarion-hampton-action.webp",
+   "action_w": 303,
+   "headshot": "players/2025/omarion-hampton-headshot.webp",
+   "logo": "logos/153.png"
   },
   {
    "name": "Kaleb Johnson",
@@ -3199,7 +3231,11 @@
    ],
    "rank": 15,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "kaleb-johnson"
+   "slug": "kaleb-johnson",
+   "action": "players/2025/kaleb-johnson-action.webp",
+   "action_w": 284,
+   "headshot": "players/2025/kaleb-johnson-headshot.webp",
+   "logo": "logos/2294.png"
   },
   {
    "name": "Cam Skattebo",
@@ -3410,7 +3446,11 @@
    ],
    "rank": 32,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "cam-skattebo"
+   "slug": "cam-skattebo",
+   "action": "players/2025/cam-skattebo-action.webp",
+   "action_w": 325,
+   "headshot": "players/2025/cam-skattebo-headshot.webp",
+   "logo": "logos/9.png"
   },
   {
    "name": "Quinshon Judkins",
@@ -3621,7 +3661,11 @@
    ],
    "rank": 35,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "quinshon-judkins"
+   "slug": "quinshon-judkins",
+   "action": "players/2025/quinshon-judkins-action.webp",
+   "action_w": 271,
+   "headshot": "players/2025/quinshon-judkins-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "TreVeyon Henderson",
@@ -3832,7 +3876,11 @@
    ],
    "rank": 45,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "treveyon-henderson"
+   "slug": "treveyon-henderson",
+   "action": "players/2025/treveyon-henderson-action.webp",
+   "action_w": 253,
+   "headshot": "players/2025/treveyon-henderson-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Dylan Sampson",
@@ -4043,7 +4091,11 @@
    ],
    "rank": 46,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "dylan-sampson"
+   "slug": "dylan-sampson",
+   "action": "players/2025/dylan-sampson-action.webp",
+   "action_w": 262,
+   "headshot": "players/2025/dylan-sampson-headshot.webp",
+   "logo": "logos/2633.png"
   },
   {
    "name": "RJ Harvey",
@@ -4258,7 +4310,11 @@
    ],
    "rank": 53,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "rj-harvey"
+   "slug": "rj-harvey",
+   "action": "players/2025/rj-harvey-action.webp",
+   "action_w": 275,
+   "headshot": "players/2025/rj-harvey-headshot.webp",
+   "logo": "logos/2116.png"
   },
   {
    "name": "DJ Giddens",
@@ -4469,7 +4525,11 @@
    ],
    "rank": 77,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "dj-giddens"
+   "slug": "dj-giddens",
+   "action": "players/2025/dj-giddens-action.webp",
+   "action_w": 303,
+   "headshot": "players/2025/dj-giddens-headshot.webp",
+   "logo": "logos/2306.png"
   },
   {
    "name": "Ollie Gordon II",
@@ -4688,7 +4748,11 @@
    ],
    "rank": 104,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "ollie-gordon-ii"
+   "slug": "ollie-gordon-ii",
+   "action": "players/2025/ollie-gordon-ii-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/ollie-gordon-ii-headshot.webp",
+   "logo": "logos/197.png"
   },
   {
    "name": "Trevor Etienne",
@@ -4907,7 +4971,11 @@
    ],
    "rank": 113,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "trevor-etienne"
+   "slug": "trevor-etienne",
+   "action": "players/2025/trevor-etienne-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/trevor-etienne-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Jaydon Blue",
@@ -5126,7 +5194,11 @@
    ],
    "rank": 116,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "jaydon-blue"
+   "slug": "jaydon-blue",
+   "action": "players/2025/jaydon-blue-action.webp",
+   "action_w": 323,
+   "headshot": "players/2025/jaydon-blue-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Damien Martinez",
@@ -5345,7 +5417,11 @@
    ],
    "rank": 123,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "damien-martinez"
+   "slug": "damien-martinez",
+   "action": "players/2025/damien-martinez-action.webp",
+   "action_w": 348,
+   "headshot": "players/2025/damien-martinez-headshot.webp",
+   "logo": "logos/2390.png"
   },
   {
    "name": "Devin Neal",
@@ -5560,7 +5636,11 @@
    ],
    "rank": 132,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "devin-neal"
+   "slug": "devin-neal",
+   "action": "players/2025/devin-neal-action.webp",
+   "action_w": 268,
+   "headshot": "players/2025/devin-neal-headshot.webp",
+   "logo": "logos/2305.png"
   },
   {
    "name": "Kyle Monangai",
@@ -5779,7 +5859,11 @@
    ],
    "rank": 136,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "kyle-monangai"
+   "slug": "kyle-monangai",
+   "action": "players/2025/kyle-monangai-action.webp",
+   "action_w": 269,
+   "headshot": "players/2025/kyle-monangai-headshot.webp",
+   "logo": "logos/164.png"
   },
   {
    "name": "Jordan James",
@@ -5994,7 +6078,11 @@
    ],
    "rank": 142,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "jordan-james"
+   "slug": "jordan-james",
+   "action": "players/2025/jordan-james-action.webp",
+   "action_w": 306,
+   "headshot": "players/2025/jordan-james-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Kalel Mullings",
@@ -6213,7 +6301,11 @@
    ],
    "rank": 146,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "kalel-mullings"
+   "slug": "kalel-mullings",
+   "action": "players/2025/kalel-mullings-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/kalel-mullings-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Tahj Brooks",
@@ -6428,7 +6520,11 @@
    ],
    "rank": 147,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "tahj-brooks"
+   "slug": "tahj-brooks",
+   "action": "players/2025/tahj-brooks-action.webp",
+   "action_w": 356,
+   "headshot": "players/2025/tahj-brooks-headshot.webp",
+   "logo": "logos/2641.png"
   },
   {
    "name": "Woody Marks",
@@ -6647,7 +6743,11 @@
    ],
    "rank": 149,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "woody-marks"
+   "slug": "woody-marks",
+   "action": "players/2025/woody-marks-action.webp",
+   "action_w": 337,
+   "headshot": "players/2025/woody-marks-headshot.webp",
+   "logo": "logos/30.png"
   },
   {
    "name": "Jarquez Hunter",
@@ -6862,7 +6962,11 @@
    ],
    "rank": 153,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "jarquez-hunter"
+   "slug": "jarquez-hunter",
+   "action": "players/2025/jarquez-hunter-action.webp",
+   "action_w": 279,
+   "headshot": "players/2025/jarquez-hunter-headshot.webp",
+   "logo": "logos/2.png"
   },
   {
    "name": "Bhayshul Tuten",
@@ -7077,7 +7181,11 @@
    ],
    "rank": 154,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "bhayshul-tuten"
+   "slug": "bhayshul-tuten",
+   "action": "players/2025/bhayshul-tuten-action.webp",
+   "action_w": 297,
+   "headshot": "players/2025/bhayshul-tuten-headshot.webp",
+   "logo": "logos/259.png"
   },
   {
    "name": "Tetairoa McMillan",
@@ -7288,7 +7396,11 @@
    ],
    "rank": 6,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "tetairoa-mcmillan"
+   "slug": "tetairoa-mcmillan",
+   "action": "players/2025/tetairoa-mcmillan-action.webp",
+   "action_w": 332,
+   "headshot": "players/2025/tetairoa-mcmillan-headshot.webp",
+   "logo": "logos/12.png"
   },
   {
    "name": "Emeka Egbuka",
@@ -7507,7 +7619,11 @@
    ],
    "rank": 25,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "emeka-egbuka"
+   "slug": "emeka-egbuka",
+   "action": "players/2025/emeka-egbuka-action.webp",
+   "action_w": 280,
+   "headshot": "players/2025/emeka-egbuka-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Matthew Golden",
@@ -7726,7 +7842,11 @@
    ],
    "rank": 39,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "matthew-golden"
+   "slug": "matthew-golden",
+   "action": "players/2025/matthew-golden-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/matthew-golden-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Luther Burden III",
@@ -7941,7 +8061,11 @@
    ],
    "rank": 40,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "luther-burden-iii"
+   "slug": "luther-burden-iii",
+   "action": "players/2025/luther-burden-iii-action.webp",
+   "action_w": 330,
+   "headshot": "players/2025/luther-burden-iii-headshot.webp",
+   "logo": "logos/142.png"
   },
   {
    "name": "Pat Bryant",
@@ -8156,7 +8280,11 @@
    ],
    "rank": 64,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "pat-bryant"
+   "slug": "pat-bryant",
+   "action": "players/2025/pat-bryant-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/pat-bryant-headshot.webp",
+   "logo": "logos/356.png"
   },
   {
    "name": "Jayden Higgins",
@@ -8371,7 +8499,11 @@
    ],
    "rank": 66,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "jayden-higgins"
+   "slug": "jayden-higgins",
+   "action": "players/2025/jayden-higgins-action.webp",
+   "action_w": 286,
+   "headshot": "players/2025/jayden-higgins-headshot.webp",
+   "logo": "logos/66.png"
   },
   {
    "name": "Jack Bech",
@@ -8586,7 +8718,11 @@
    ],
    "rank": 69,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "jack-bech"
+   "slug": "jack-bech",
+   "action": "players/2025/jack-bech-action.webp",
+   "action_w": 295,
+   "headshot": "players/2025/jack-bech-headshot.webp",
+   "logo": "logos/2628.png"
   },
   {
    "name": "Jaylin Noel",
@@ -8797,7 +8933,11 @@
    ],
    "rank": 72,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "jaylin-noel"
+   "slug": "jaylin-noel",
+   "action": "players/2025/jaylin-noel-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/jaylin-noel-headshot.webp",
+   "logo": "logos/66.png"
   },
   {
    "name": "Elic Ayomanor",
@@ -9016,7 +9156,11 @@
    ],
    "rank": 79,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "elic-ayomanor"
+   "slug": "elic-ayomanor",
+   "action": "players/2025/elic-ayomanor-action.webp",
+   "action_w": 320,
+   "headshot": "players/2025/elic-ayomanor-headshot.webp",
+   "logo": "logos/24.png"
   },
   {
    "name": "Tre Harris",
@@ -9235,7 +9379,11 @@
    ],
    "rank": 82,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "tre-harris"
+   "slug": "tre-harris",
+   "action": "players/2025/tre-harris-action.webp",
+   "action_w": 302,
+   "headshot": "players/2025/tre-harris-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Kyle Williams",
@@ -9450,7 +9598,11 @@
    ],
    "rank": 91,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "kyle-williams"
+   "slug": "kyle-williams",
+   "action": "players/2025/kyle-williams-action.webp",
+   "action_w": 284,
+   "headshot": "players/2025/kyle-williams-headshot.webp",
+   "logo": "logos/265.png"
   },
   {
    "name": "Xavier Restrepo",
@@ -9665,7 +9817,11 @@
    ],
    "rank": 96,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "xavier-restrepo"
+   "slug": "xavier-restrepo",
+   "action": "players/2025/xavier-restrepo-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/xavier-restrepo-headshot.webp",
+   "logo": "logos/2390.png"
   },
   {
    "name": "Tai Felton",
@@ -9880,7 +10036,11 @@
    ],
    "rank": 106,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "tai-felton"
+   "slug": "tai-felton",
+   "action": "players/2025/tai-felton-action.webp",
+   "action_w": 308,
+   "headshot": "players/2025/tai-felton-headshot.webp",
+   "logo": "logos/120.png"
   },
   {
    "name": "Isaiah Bond",
@@ -10095,7 +10255,11 @@
    ],
    "rank": 115,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "isaiah-bond"
+   "slug": "isaiah-bond",
+   "action": "players/2025/isaiah-bond-action.webp",
+   "action_w": 310,
+   "headshot": "players/2025/isaiah-bond-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Jalen Royals",
@@ -10314,7 +10478,11 @@
    ],
    "rank": 117,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "jalen-royals"
+   "slug": "jalen-royals",
+   "action": "players/2025/jalen-royals-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/jalen-royals-headshot.webp",
+   "logo": "logos/328.png"
   },
   {
    "name": "Kobe Hudson",
@@ -10529,7 +10697,11 @@
    ],
    "rank": 127,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "kobe-hudson"
+   "slug": "kobe-hudson",
+   "action": "players/2025/kobe-hudson-action.webp",
+   "action_w": 284,
+   "headshot": "players/2025/kobe-hudson-headshot.webp",
+   "logo": "logos/2116.png"
   },
   {
    "name": "Tory Horton",
@@ -10748,7 +10920,11 @@
    ],
    "rank": 129,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "tory-horton"
+   "slug": "tory-horton",
+   "action": "players/2025/tory-horton-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/tory-horton-headshot.webp",
+   "logo": "logos/36.png"
   },
   {
    "name": "Tez Johnson",
@@ -10963,7 +11139,11 @@
    ],
    "rank": 133,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "tez-johnson"
+   "slug": "tez-johnson",
+   "action": "players/2025/tez-johnson-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/tez-johnson-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Nick Nash",
@@ -11182,7 +11362,11 @@
    ],
    "rank": 135,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "nick-nash"
+   "slug": "nick-nash",
+   "action": "players/2025/nick-nash-action.webp",
+   "action_w": 358,
+   "headshot": "players/2025/nick-nash-headshot.webp",
+   "logo": "logos/23.png"
   },
   {
    "name": "Savion Williams",
@@ -11401,7 +11585,11 @@
    ],
    "rank": 141,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "savion-williams"
+   "slug": "savion-williams",
+   "action": "players/2025/savion-williams-action.webp",
+   "action_w": 310,
+   "headshot": "players/2025/savion-williams-headshot.webp",
+   "logo": "logos/2628.png"
   },
   {
    "name": "Kaden Prather",
@@ -11616,7 +11804,11 @@
    ],
    "rank": 150,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "kaden-prather"
+   "slug": "kaden-prather",
+   "action": "players/2025/kaden-prather-action.webp",
+   "action_w": 304,
+   "headshot": "players/2025/kaden-prather-headshot.webp",
+   "logo": "logos/120.png"
   },
   {
    "name": "Tyler Warren",
@@ -11831,7 +12023,11 @@
    ],
    "rank": 5,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "tyler-warren"
+   "slug": "tyler-warren",
+   "action": "players/2025/tyler-warren-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/tyler-warren-headshot.webp",
+   "logo": "logos/213.png"
   },
   {
    "name": "Colston Loveland",
@@ -12042,7 +12238,11 @@
    ],
    "rank": 8,
    "tier": "Tier 2 (Surefire 1st Round)",
-   "slug": "colston-loveland"
+   "slug": "colston-loveland",
+   "action": "players/2025/colston-loveland-action.webp",
+   "action_w": 279,
+   "headshot": "players/2025/colston-loveland-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Mason Taylor",
@@ -12253,7 +12453,11 @@
    ],
    "rank": 48,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "mason-taylor"
+   "slug": "mason-taylor",
+   "action": "players/2025/mason-taylor-action.webp",
+   "action_w": 292,
+   "headshot": "players/2025/mason-taylor-headshot.webp",
+   "logo": "logos/99.png"
   },
   {
    "name": "Mitchell Evans",
@@ -12472,7 +12676,11 @@
    ],
    "rank": 80,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "mitchell-evans"
+   "slug": "mitchell-evans",
+   "action": "players/2025/mitchell-evans-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/mitchell-evans-headshot.webp",
+   "logo": "logos/87.png"
   },
   {
    "name": "Terrance Ferguson",
@@ -12691,7 +12899,11 @@
    ],
    "rank": 83,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "terrance-ferguson"
+   "slug": "terrance-ferguson",
+   "action": "players/2025/terrance-ferguson-action.webp",
+   "action_w": 620,
+   "headshot": "players/2025/terrance-ferguson-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Elijah Arroyo",
@@ -12910,7 +13122,11 @@
    ],
    "rank": 84,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "elijah-arroyo"
+   "slug": "elijah-arroyo",
+   "action": "players/2025/elijah-arroyo-action.webp",
+   "action_w": 337,
+   "headshot": "players/2025/elijah-arroyo-headshot.webp",
+   "logo": "logos/2390.png"
   },
   {
    "name": "Harold Fannin Jr",
@@ -13129,7 +13345,11 @@
    ],
    "rank": 98,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "harold-fannin-jr"
+   "slug": "harold-fannin-jr",
+   "action": "players/2025/harold-fannin-jr-action.webp",
+   "action_w": 286,
+   "headshot": "players/2025/harold-fannin-jr-headshot.webp",
+   "logo": "logos/189.png"
   },
   {
    "name": "Gunnar Helm",
@@ -13348,7 +13568,11 @@
    ],
    "rank": 128,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "gunnar-helm"
+   "slug": "gunnar-helm",
+   "action": "players/2025/gunnar-helm-action.webp",
+   "action_w": 350,
+   "headshot": "players/2025/gunnar-helm-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Will Campbell",
@@ -13567,7 +13791,11 @@
    ],
    "rank": 9,
    "tier": "Tier 2 (Surefire 1st Round)",
-   "slug": "will-campbell"
+   "slug": "will-campbell",
+   "action": "players/2025/will-campbell-action.webp",
+   "action_w": 286,
+   "headshot": "players/2025/will-campbell-headshot.webp",
+   "logo": "logos/99.png"
   },
   {
    "name": "Armand Membou",
@@ -13786,7 +14014,11 @@
    ],
    "rank": 16,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "armand-membou"
+   "slug": "armand-membou",
+   "action": "players/2025/armand-membou-action.webp",
+   "action_w": 352,
+   "headshot": "players/2025/armand-membou-headshot.webp",
+   "logo": "logos/142.png"
   },
   {
    "name": "Aireontae Ersery",
@@ -14009,7 +14241,11 @@
    ],
    "rank": 23,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "aireontae-ersery"
+   "slug": "aireontae-ersery",
+   "action": "players/2025/aireontae-ersery-action.webp",
+   "action_w": 334,
+   "headshot": "players/2025/aireontae-ersery-headshot.webp",
+   "logo": "logos/135.png"
   },
   {
    "name": "Josh Simmons",
@@ -14232,7 +14468,11 @@
    ],
    "rank": 26,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "josh-simmons"
+   "slug": "josh-simmons",
+   "action": "players/2025/josh-simmons-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/josh-simmons-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Kelvin Banks",
@@ -14451,7 +14691,11 @@
    ],
    "rank": 59,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "kelvin-banks"
+   "slug": "kelvin-banks",
+   "action": "players/2025/kelvin-banks-action.webp",
+   "action_w": 330,
+   "headshot": "players/2025/kelvin-banks-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Josh Conerly Jr",
@@ -14670,7 +14914,11 @@
    ],
    "rank": 81,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "josh-conerly-jr"
+   "slug": "josh-conerly-jr",
+   "action": "players/2025/josh-conerly-jr-action.webp",
+   "action_w": 282,
+   "headshot": "players/2025/josh-conerly-jr-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Ozzy Trapilo",
@@ -14889,7 +15137,11 @@
    ],
    "rank": 90,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "ozzy-trapilo"
+   "slug": "ozzy-trapilo",
+   "action": "players/2025/ozzy-trapilo-action.webp",
+   "action_w": 343,
+   "headshot": "players/2025/ozzy-trapilo-headshot.webp",
+   "logo": "logos/103.png"
   },
   {
    "name": "Cameron Williams",
@@ -15112,7 +15364,11 @@
    ],
    "rank": 97,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "cameron-williams"
+   "slug": "cameron-williams",
+   "action": "players/2025/cameron-williams-action.webp",
+   "action_w": 620,
+   "headshot": "players/2025/cameron-williams-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Wyatt Milum",
@@ -15331,7 +15587,11 @@
    ],
    "rank": 105,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "wyatt-milum"
+   "slug": "wyatt-milum",
+   "action": "players/2025/wyatt-milum-action.webp",
+   "action_w": 277,
+   "headshot": "players/2025/wyatt-milum-headshot.webp",
+   "logo": "logos/277.png"
   },
   {
    "name": "Charles Grant",
@@ -15550,7 +15810,11 @@
    ],
    "rank": 107,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "charles-grant"
+   "slug": "charles-grant",
+   "action": "players/2025/charles-grant-action.webp",
+   "action_w": 347,
+   "headshot": "players/2025/charles-grant-headshot.webp",
+   "logo": "logos/2729.png"
   },
   {
    "name": "Anthony Belton",
@@ -15769,7 +16033,11 @@
    ],
    "rank": 145,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "anthony-belton"
+   "slug": "anthony-belton",
+   "action": "players/2025/anthony-belton-action.webp",
+   "action_w": 382,
+   "headshot": "players/2025/anthony-belton-headshot.webp",
+   "logo": "logos/152.png"
   },
   {
    "name": "Grey Zabel",
@@ -15984,7 +16252,11 @@
    ],
    "rank": 24,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "grey-zabel"
+   "slug": "grey-zabel",
+   "action": "players/2025/grey-zabel-action.webp",
+   "action_w": 365,
+   "headshot": "players/2025/grey-zabel-headshot.webp",
+   "logo": "logos/2449.png"
   },
   {
    "name": "Tate Ratledge",
@@ -16207,7 +16479,11 @@
    ],
    "rank": 38,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "tate-ratledge"
+   "slug": "tate-ratledge",
+   "action": "players/2025/tate-ratledge-action.webp",
+   "action_w": 295,
+   "headshot": "players/2025/tate-ratledge-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Donovan Jackson",
@@ -16422,7 +16698,11 @@
    ],
    "rank": 52,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "donovan-jackson"
+   "slug": "donovan-jackson",
+   "action": "players/2025/donovan-jackson-action.webp",
+   "action_w": 359,
+   "headshot": "players/2025/donovan-jackson-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Luke Kandra",
@@ -16637,7 +16917,11 @@
    ],
    "rank": 54,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "luke-kandra"
+   "slug": "luke-kandra",
+   "action": "players/2025/luke-kandra-action.webp",
+   "action_w": 343,
+   "headshot": "players/2025/luke-kandra-headshot.webp",
+   "logo": "logos/2132.png"
   },
   {
    "name": "Tyler Booker",
@@ -16852,7 +17136,11 @@
    ],
    "rank": 65,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "tyler-booker"
+   "slug": "tyler-booker",
+   "action": "players/2025/tyler-booker-action.webp",
+   "action_w": 321,
+   "headshot": "players/2025/tyler-booker-headshot.webp",
+   "logo": "logos/333.png"
   },
   {
    "name": "Jared Wilson",
@@ -17071,7 +17359,11 @@
    ],
    "rank": 76,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "jared-wilson"
+   "slug": "jared-wilson",
+   "action": "players/2025/jared-wilson-action.webp",
+   "action_w": 361,
+   "headshot": "players/2025/jared-wilson-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Jonah Savaiinaea",
@@ -17290,7 +17582,11 @@
    ],
    "rank": 78,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "jonah-savaiinaea"
+   "slug": "jonah-savaiinaea",
+   "action": "players/2025/jonah-savaiinaea-action.webp",
+   "action_w": 350,
+   "headshot": "players/2025/jonah-savaiinaea-headshot.webp",
+   "logo": "logos/12.png"
   },
   {
    "name": "Seth McLaughlin",
@@ -17505,7 +17801,11 @@
    ],
    "rank": 93,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "seth-mclaughlin"
+   "slug": "seth-mclaughlin",
+   "action": "players/2025/seth-mclaughlin-action.webp",
+   "action_w": 335,
+   "headshot": "players/2025/seth-mclaughlin-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Connor Colby",
@@ -17724,7 +18024,11 @@
    ],
    "rank": 108,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "connor-colby"
+   "slug": "connor-colby",
+   "action": "players/2025/connor-colby-action.webp",
+   "action_w": 315,
+   "headshot": "players/2025/connor-colby-headshot.webp",
+   "logo": "logos/2294.png"
   },
   {
    "name": "Marcus Mbow",
@@ -18143,7 +18447,11 @@
    ],
    "rank": 114,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "marcus-mbow"
+   "slug": "marcus-mbow",
+   "action": "players/2025/marcus-mbow-action.webp",
+   "action_w": 365,
+   "headshot": "players/2025/marcus-mbow-headshot.webp",
+   "logo": "logos/2509.png"
   },
   {
    "name": "Willie Lampkin",
@@ -18358,7 +18666,11 @@
    ],
    "rank": 122,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "willie-lampkin"
+   "slug": "willie-lampkin",
+   "action": "players/2025/willie-lampkin-action.webp",
+   "action_w": 343,
+   "headshot": "players/2025/willie-lampkin-headshot.webp",
+   "logo": "logos/153.png"
   },
   {
    "name": "Mason Graham",
@@ -18569,7 +18881,11 @@
    ],
    "rank": 4,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "mason-graham"
+   "slug": "mason-graham",
+   "action": "players/2025/mason-graham-action.webp",
+   "action_w": 360,
+   "headshot": "players/2025/mason-graham-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Derrick Harmon",
@@ -18788,7 +19104,11 @@
    ],
    "rank": 18,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "derrick-harmon"
+   "slug": "derrick-harmon",
+   "action": "players/2025/derrick-harmon-action.webp",
+   "action_w": 283,
+   "headshot": "players/2025/derrick-harmon-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Darius Alexander",
@@ -19003,7 +19323,11 @@
    ],
    "rank": 28,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "darius-alexander"
+   "slug": "darius-alexander",
+   "action": "players/2025/darius-alexander-action.webp",
+   "action_w": 246,
+   "headshot": "players/2025/darius-alexander-headshot.webp",
+   "logo": "logos/2649.png"
   },
   {
    "name": "Walter Nolen",
@@ -19222,7 +19546,11 @@
    ],
    "rank": 31,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "walter-nolen"
+   "slug": "walter-nolen",
+   "action": "players/2025/walter-nolen-action.webp",
+   "action_w": 334,
+   "headshot": "players/2025/walter-nolen-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Tyleik Williams",
@@ -19437,7 +19765,11 @@
    ],
    "rank": 33,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "tyleik-williams"
+   "slug": "tyleik-williams",
+   "action": "players/2025/tyleik-williams-action.webp",
+   "action_w": 280,
+   "headshot": "players/2025/tyleik-williams-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Kenneth Grant",
@@ -19656,7 +19988,11 @@
    ],
    "rank": 36,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "kenneth-grant"
+   "slug": "kenneth-grant",
+   "action": "players/2025/kenneth-grant-action.webp",
+   "action_w": 289,
+   "headshot": "players/2025/kenneth-grant-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Sai'Vion Jones",
@@ -19871,7 +20207,11 @@
    ],
    "rank": 47,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "saivion-jones"
+   "slug": "saivion-jones",
+   "action": "players/2025/saivion-jones-action.webp",
+   "action_w": 254,
+   "headshot": "players/2025/saivion-jones-headshot.webp",
+   "logo": "logos/99.png"
   },
   {
    "name": "Joshua Farmer",
@@ -20094,7 +20434,11 @@
    ],
    "rank": 51,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "joshua-farmer"
+   "slug": "joshua-farmer",
+   "action": "players/2025/joshua-farmer-action.webp",
+   "action_w": 343,
+   "headshot": "players/2025/joshua-farmer-headshot.webp",
+   "logo": "logos/52.png"
   },
   {
    "name": "Alfred Collins",
@@ -20309,7 +20653,11 @@
    ],
    "rank": 61,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "alfred-collins"
+   "slug": "alfred-collins",
+   "action": "players/2025/alfred-collins-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/alfred-collins-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "CJ West",
@@ -20528,7 +20876,11 @@
    ],
    "rank": 70,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "cj-west"
+   "slug": "cj-west",
+   "action": "players/2025/cj-west-action.webp",
+   "action_w": 343,
+   "headshot": "players/2025/cj-west-headshot.webp",
+   "logo": "logos/84.png"
   },
   {
    "name": "T.J. Sanders",
@@ -20747,7 +21099,11 @@
    ],
    "rank": 74,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "tj-sanders"
+   "slug": "tj-sanders",
+   "action": "players/2025/tj-sanders-action.webp",
+   "action_w": 286,
+   "headshot": "players/2025/tj-sanders-headshot.webp",
+   "logo": "logos/2579.png"
   },
   {
    "name": "Omarr Norman-Lott",
@@ -20962,7 +21318,11 @@
    ],
    "rank": 86,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "omarr-norman-lott"
+   "slug": "omarr-norman-lott",
+   "action": "players/2025/omarr-norman-lott-action.webp",
+   "action_w": 347,
+   "headshot": "players/2025/omarr-norman-lott-headshot.webp",
+   "logo": "logos/2633.png"
   },
   {
    "name": "Jordan Phillips",
@@ -21177,7 +21537,11 @@
    ],
    "rank": 87,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "jordan-phillips"
+   "slug": "jordan-phillips",
+   "action": "players/2025/jordan-phillips-action.webp",
+   "action_w": 297,
+   "headshot": "players/2025/jordan-phillips-headshot.webp",
+   "logo": "logos/120.png"
   },
   {
    "name": "Vernon Broughton",
@@ -21396,7 +21760,11 @@
    ],
    "rank": 89,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "vernon-broughton"
+   "slug": "vernon-broughton",
+   "action": "players/2025/vernon-broughton-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/vernon-broughton-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Deone Walker",
@@ -21615,7 +21983,11 @@
    ],
    "rank": 109,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "deone-walker"
+   "slug": "deone-walker",
+   "action": "players/2025/deone-walker-action.webp",
+   "action_w": 339,
+   "headshot": "players/2025/deone-walker-headshot.webp",
+   "logo": "logos/96.png"
   },
   {
    "name": "Jamaree Caldwell",
@@ -21834,7 +22206,11 @@
    ],
    "rank": 110,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "jamaree-caldwell"
+   "slug": "jamaree-caldwell",
+   "action": "players/2025/jamaree-caldwell-action.webp",
+   "action_w": 620,
+   "headshot": "players/2025/jamaree-caldwell-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Aeneas Peebles",
@@ -22053,7 +22429,11 @@
    ],
    "rank": 119,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "aeneas-peebles"
+   "slug": "aeneas-peebles",
+   "action": "players/2025/aeneas-peebles-action.webp",
+   "action_w": 350,
+   "headshot": "players/2025/aeneas-peebles-headshot.webp",
+   "logo": "logos/259.png"
   },
   {
    "name": "Shemar Turner",
@@ -22268,7 +22648,11 @@
    ],
    "rank": 138,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "shemar-turner"
+   "slug": "shemar-turner",
+   "action": "players/2025/shemar-turner-action.webp",
+   "action_w": 356,
+   "headshot": "players/2025/shemar-turner-headshot.webp",
+   "logo": "logos/245.png"
   },
   {
    "name": "Jared Ivey",
@@ -22487,7 +22871,11 @@
    ],
    "rank": 143,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "jared-ivey"
+   "slug": "jared-ivey",
+   "action": "players/2025/jared-ivey-action.webp",
+   "action_w": 339,
+   "headshot": "players/2025/jared-ivey-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Abdul Carter",
@@ -22698,7 +23086,11 @@
    ],
    "rank": 2,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "abdul-carter"
+   "slug": "abdul-carter",
+   "action": "players/2025/abdul-carter-action.webp",
+   "action_w": 356,
+   "headshot": "players/2025/abdul-carter-headshot.webp",
+   "logo": "logos/213.png"
   },
   {
    "name": "Mike Green",
@@ -22917,7 +23309,11 @@
    ],
    "rank": 7,
    "tier": "Tier 2 (Surefire 1st Round)",
-   "slug": "mike-green"
+   "slug": "mike-green",
+   "action": "players/2025/mike-green-action.webp",
+   "action_w": 288,
+   "headshot": "players/2025/mike-green-headshot.webp",
+   "logo": "logos/276.png"
   },
   {
    "name": "Shemar Stewart",
@@ -23140,7 +23536,11 @@
    ],
    "rank": 22,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "shemar-stewart"
+   "slug": "shemar-stewart",
+   "action": "players/2025/shemar-stewart-action.webp",
+   "action_w": 335,
+   "headshot": "players/2025/shemar-stewart-headshot.webp",
+   "logo": "logos/245.png"
   },
   {
    "name": "James Pearce Jr",
@@ -23359,7 +23759,11 @@
    ],
    "rank": 27,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "james-pearce-jr"
+   "slug": "james-pearce-jr",
+   "action": "players/2025/james-pearce-jr-action.webp",
+   "action_w": 324,
+   "headshot": "players/2025/james-pearce-jr-headshot.webp",
+   "logo": "logos/2633.png"
   },
   {
    "name": "Kyle Kennard",
@@ -23574,7 +23978,11 @@
    ],
    "rank": 43,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "kyle-kennard"
+   "slug": "kyle-kennard",
+   "action": "players/2025/kyle-kennard-action.webp",
+   "action_w": 347,
+   "headshot": "players/2025/kyle-kennard-headshot.webp",
+   "logo": "logos/2579.png"
   },
   {
    "name": "J.T. Tuimoluau",
@@ -23793,7 +24201,11 @@
    ],
    "rank": 44,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "jt-tuimoluau"
+   "slug": "jt-tuimoluau",
+   "action": "players/2025/jt-tuimoluau-action.webp",
+   "action_w": 306,
+   "headshot": "players/2025/jt-tuimoluau-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Jack Sawyer",
@@ -24012,7 +24424,11 @@
    ],
    "rank": 55,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "jack-sawyer"
+   "slug": "jack-sawyer",
+   "action": "players/2025/jack-sawyer-action.webp",
+   "action_w": 295,
+   "headshot": "players/2025/jack-sawyer-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Donovan Ezeiruaku",
@@ -24231,7 +24647,11 @@
    ],
    "rank": 58,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "donovan-ezeiruaku"
+   "slug": "donovan-ezeiruaku",
+   "action": "players/2025/donovan-ezeiruaku-action.webp",
+   "action_w": 720,
+   "headshot": "players/2025/donovan-ezeiruaku-headshot.webp",
+   "logo": "logos/103.png"
   },
   {
    "name": "Mykel Williams",
@@ -24450,7 +24870,11 @@
    ],
    "rank": 62,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "mykel-williams"
+   "slug": "mykel-williams",
+   "action": "players/2025/mykel-williams-action.webp",
+   "action_w": 237,
+   "headshot": "players/2025/mykel-williams-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Landon Jackson",
@@ -24669,7 +25093,11 @@
    ],
    "rank": 68,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "landon-jackson"
+   "slug": "landon-jackson",
+   "action": "players/2025/landon-jackson-action.webp",
+   "action_w": 306,
+   "headshot": "players/2025/landon-jackson-headshot.webp",
+   "logo": "logos/8.png"
   },
   {
    "name": "Jordan Burch",
@@ -24888,7 +25316,11 @@
    ],
    "rank": 73,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "jordan-burch"
+   "slug": "jordan-burch",
+   "action": "players/2025/jordan-burch-action.webp",
+   "action_w": 358,
+   "headshot": "players/2025/jordan-burch-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Oluwafemi Oladejo",
@@ -25103,7 +25535,11 @@
    ],
    "rank": 85,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "oluwafemi-oladejo"
+   "slug": "oluwafemi-oladejo",
+   "action": "players/2025/oluwafemi-oladejo-action.webp",
+   "action_w": 293,
+   "headshot": "players/2025/oluwafemi-oladejo-headshot.webp",
+   "logo": "logos/26.png"
   },
   {
    "name": "Kaimon Rucker",
@@ -25322,7 +25758,11 @@
    ],
    "rank": 95,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "kaimon-rucker"
+   "slug": "kaimon-rucker",
+   "action": "players/2025/kaimon-rucker-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/kaimon-rucker-headshot.webp",
+   "logo": "logos/153.png"
   },
   {
    "name": "Princely Umanmielen",
@@ -25541,7 +25981,11 @@
    ],
    "rank": 99,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "princely-umanmielen"
+   "slug": "princely-umanmielen",
+   "action": "players/2025/princely-umanmielen-action.webp",
+   "action_w": 321,
+   "headshot": "players/2025/princely-umanmielen-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Elijah Roberts",
@@ -25764,7 +26208,11 @@
    ],
    "rank": 101,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "elijah-roberts"
+   "slug": "elijah-roberts",
+   "action": "players/2025/elijah-roberts-action.webp",
+   "action_w": 359,
+   "headshot": "players/2025/elijah-roberts-headshot.webp",
+   "logo": "logos/2567.png"
   },
   {
    "name": "Ashton Gillotte",
@@ -25983,7 +26431,11 @@
    ],
    "rank": 102,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "ashton-gillotte"
+   "slug": "ashton-gillotte",
+   "action": "players/2025/ashton-gillotte-action.webp",
+   "action_w": 283,
+   "headshot": "players/2025/ashton-gillotte-headshot.webp",
+   "logo": "logos/97.png"
   },
   {
    "name": "Josaiah Stewart",
@@ -26202,7 +26654,11 @@
    ],
    "rank": 103,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "josaiah-stewart"
+   "slug": "josaiah-stewart",
+   "action": "players/2025/josaiah-stewart-action.webp",
+   "action_w": 320,
+   "headshot": "players/2025/josaiah-stewart-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Nic Scourton",
@@ -26421,7 +26877,11 @@
    ],
    "rank": 112,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "nic-scourton"
+   "slug": "nic-scourton",
+   "action": "players/2025/nic-scourton-action.webp",
+   "action_w": 347,
+   "headshot": "players/2025/nic-scourton-headshot.webp",
+   "logo": "logos/245.png"
   },
   {
    "name": "Bradyn Swinson",
@@ -26640,7 +27100,11 @@
    ],
    "rank": 124,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "bradyn-swinson"
+   "slug": "bradyn-swinson",
+   "action": "players/2025/bradyn-swinson-action.webp",
+   "action_w": 337,
+   "headshot": "players/2025/bradyn-swinson-headshot.webp",
+   "logo": "logos/99.png"
   },
   {
    "name": "David Walker",
@@ -26859,7 +27323,11 @@
    ],
    "rank": 126,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "david-walker"
+   "slug": "david-walker",
+   "action": "players/2025/david-walker-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/david-walker-headshot.webp",
+   "logo": "logos/2110.png"
   },
   {
    "name": "Quandarrius Robinson",
@@ -27078,7 +27546,11 @@
    ],
    "rank": 139,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "quandarrius-robinson"
+   "slug": "quandarrius-robinson",
+   "action": "players/2025/quandarrius-robinson-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/quandarrius-robinson-headshot.webp",
+   "logo": "logos/333.png"
   },
   {
    "name": "Carson Schwesinger",
@@ -27297,7 +27769,11 @@
    ],
    "rank": 11,
    "tier": "Tier 2 (Surefire 1st Round)",
-   "slug": "carson-schwesinger"
+   "slug": "carson-schwesinger",
+   "action": "players/2025/carson-schwesinger-action.webp",
+   "action_w": 380,
+   "headshot": "players/2025/carson-schwesinger-headshot.webp",
+   "logo": "logos/26.png"
   },
   {
    "name": "Jihaad Campbell",
@@ -27520,7 +27996,11 @@
    ],
    "rank": 13,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "jihaad-campbell"
+   "slug": "jihaad-campbell",
+   "action": "players/2025/jihaad-campbell-action.webp",
+   "action_w": 363,
+   "headshot": "players/2025/jihaad-campbell-headshot.webp",
+   "logo": "logos/333.png"
   },
   {
    "name": "Jalon Walker",
@@ -27935,7 +28415,11 @@
    ],
    "rank": 19,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "jalon-walker"
+   "slug": "jalon-walker",
+   "action": "players/2025/jalon-walker-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/jalon-walker-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Demetrius Knight Jr.",
@@ -28158,7 +28642,11 @@
    ],
    "rank": 57,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "demetrius-knight-jr"
+   "slug": "demetrius-knight-jr",
+   "action": "players/2025/demetrius-knight-jr-action.webp",
+   "action_w": 292,
+   "headshot": "players/2025/demetrius-knight-jr-headshot.webp",
+   "logo": "logos/2579.png"
   },
   {
    "name": "Danny Stutsman",
@@ -28377,7 +28865,11 @@
    ],
    "rank": 67,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "danny-stutsman"
+   "slug": "danny-stutsman",
+   "action": "players/2025/danny-stutsman-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/danny-stutsman-headshot.webp",
+   "logo": "logos/201.png"
   },
   {
    "name": "Chris Paul Jr.",
@@ -28596,7 +29088,11 @@
    ],
    "rank": 100,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "chris-paul-jr"
+   "slug": "chris-paul-jr",
+   "action": "players/2025/chris-paul-jr-action.webp",
+   "action_w": 367,
+   "headshot": "players/2025/chris-paul-jr-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Barrett Carter",
@@ -28819,7 +29315,11 @@
    ],
    "rank": 131,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "barrett-carter"
+   "slug": "barrett-carter",
+   "action": "players/2025/barrett-carter-action.webp",
+   "action_w": 369,
+   "headshot": "players/2025/barrett-carter-headshot.webp",
+   "logo": "logos/228.png"
   },
   {
    "name": "Jeffrey Bassa",
@@ -29038,7 +29538,11 @@
    ],
    "rank": 140,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "jeffrey-bassa"
+   "slug": "jeffrey-bassa",
+   "action": "players/2025/jeffrey-bassa-action.webp",
+   "action_w": 376,
+   "headshot": "players/2025/jeffrey-bassa-headshot.webp",
+   "logo": "logos/2483.png"
   },
   {
    "name": "Jack Kiser",
@@ -29257,7 +29761,11 @@
    ],
    "rank": 148,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "jack-kiser"
+   "slug": "jack-kiser",
+   "action": "players/2025/jack-kiser-action.webp",
+   "action_w": 295,
+   "headshot": "players/2025/jack-kiser-headshot.webp",
+   "logo": "logos/87.png"
   },
   {
    "name": "Travis Hunter",
@@ -29664,7 +30172,11 @@
    ],
    "rank": 1,
    "tier": "Tier 1 (Blue Chip)",
-   "slug": "travis-hunter"
+   "slug": "travis-hunter",
+   "action": "players/2025/travis-hunter-action.webp",
+   "action_w": 290,
+   "headshot": "players/2025/travis-hunter-headshot.webp",
+   "logo": "logos/38.png"
   },
   {
    "name": "Will Johnson",
@@ -29879,7 +30391,11 @@
    ],
    "rank": 10,
    "tier": "Tier 2 (Surefire 1st Round)",
-   "slug": "will-johnson"
+   "slug": "will-johnson",
+   "action": "players/2025/will-johnson-action.webp",
+   "action_w": 292,
+   "headshot": "players/2025/will-johnson-headshot.webp",
+   "logo": "logos/130.png"
   },
   {
    "name": "Jahdae Barron",
@@ -30094,7 +30610,11 @@
    ],
    "rank": 12,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "jahdae-barron"
+   "slug": "jahdae-barron",
+   "action": "players/2025/jahdae-barron-action.webp",
+   "action_w": 297,
+   "headshot": "players/2025/jahdae-barron-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Darien Porter",
@@ -30313,7 +30833,11 @@
    ],
    "rank": 20,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "darien-porter"
+   "slug": "darien-porter",
+   "action": "players/2025/darien-porter-action.webp",
+   "action_w": 337,
+   "headshot": "players/2025/darien-porter-headshot.webp",
+   "logo": "logos/66.png"
   },
   {
    "name": "Shavon Revel Jr",
@@ -30536,7 +31060,11 @@
    ],
    "rank": 29,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "shavon-revel-jr"
+   "slug": "shavon-revel-jr",
+   "action": "players/2025/shavon-revel-jr-action.webp",
+   "action_w": 354,
+   "headshot": "players/2025/shavon-revel-jr-headshot.webp",
+   "logo": "logos/151.png"
   },
   {
    "name": "Benjamin Morrison",
@@ -30759,7 +31287,11 @@
    ],
    "rank": 34,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "benjamin-morrison"
+   "slug": "benjamin-morrison",
+   "action": "players/2025/benjamin-morrison-action.webp",
+   "action_w": 326,
+   "headshot": "players/2025/benjamin-morrison-headshot.webp",
+   "logo": "logos/87.png"
   },
   {
    "name": "Trey Amos",
@@ -30978,7 +31510,11 @@
    ],
    "rank": 41,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "trey-amos"
+   "slug": "trey-amos",
+   "action": "players/2025/trey-amos-action.webp",
+   "action_w": 335,
+   "headshot": "players/2025/trey-amos-headshot.webp",
+   "logo": "logos/145.png"
   },
   {
    "name": "Nohl Williams",
@@ -31197,7 +31733,11 @@
    ],
    "rank": 42,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "nohl-williams"
+   "slug": "nohl-williams",
+   "action": "players/2025/nohl-williams-action.webp",
+   "action_w": 341,
+   "headshot": "players/2025/nohl-williams-headshot.webp",
+   "logo": "logos/25.png"
   },
   {
    "name": "Maxwell Hairston",
@@ -31412,7 +31952,11 @@
    ],
    "rank": 50,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "maxwell-hairston"
+   "slug": "maxwell-hairston",
+   "action": "players/2025/maxwell-hairston-action.webp",
+   "action_w": 288,
+   "headshot": "players/2025/maxwell-hairston-headshot.webp",
+   "logo": "logos/96.png"
   },
   {
    "name": "Azareye'h Thomas",
@@ -31635,7 +32179,11 @@
    ],
    "rank": 63,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "azareyeh-thomas"
+   "slug": "azareyeh-thomas",
+   "action": "players/2025/azareyeh-thomas-action.webp",
+   "action_w": 367,
+   "headshot": "players/2025/azareyeh-thomas-headshot.webp",
+   "logo": "logos/52.png"
   },
   {
    "name": "Dorian Strong",
@@ -31854,7 +32402,11 @@
    ],
    "rank": 111,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "dorian-strong"
+   "slug": "dorian-strong",
+   "action": "players/2025/dorian-strong-action.webp",
+   "action_w": 297,
+   "headshot": "players/2025/dorian-strong-headshot.webp",
+   "logo": "logos/259.png"
   },
   {
    "name": "Denzel Burke",
@@ -32073,7 +32625,11 @@
    ],
    "rank": 120,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "denzel-burke"
+   "slug": "denzel-burke",
+   "action": "players/2025/denzel-burke-action.webp",
+   "action_w": 291,
+   "headshot": "players/2025/denzel-burke-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Jacob Parrish",
@@ -32292,7 +32848,11 @@
    ],
    "rank": 121,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "jacob-parrish"
+   "slug": "jacob-parrish",
+   "action": "players/2025/jacob-parrish-action.webp",
+   "action_w": 295,
+   "headshot": "players/2025/jacob-parrish-headshot.webp",
+   "logo": "logos/2306.png"
   },
   {
    "name": "Quincy Riley",
@@ -32511,7 +33071,11 @@
    ],
    "rank": 125,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "quincy-riley"
+   "slug": "quincy-riley",
+   "action": "players/2025/quincy-riley-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/quincy-riley-headshot.webp",
+   "logo": "logos/97.png"
   },
   {
    "name": "Mello Dotson",
@@ -32734,7 +33298,11 @@
    ],
    "rank": 134,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "mello-dotson"
+   "slug": "mello-dotson",
+   "action": "players/2025/mello-dotson-action.webp",
+   "action_w": 293,
+   "headshot": "players/2025/mello-dotson-headshot.webp",
+   "logo": "logos/2305.png"
   },
   {
    "name": "Cobee Bryant",
@@ -32953,7 +33521,11 @@
    ],
    "rank": 151,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "cobee-bryant"
+   "slug": "cobee-bryant",
+   "action": "players/2025/cobee-bryant-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/cobee-bryant-headshot.webp",
+   "logo": "logos/2305.png"
   },
   {
    "name": "Zy Alexander",
@@ -33172,7 +33744,11 @@
    ],
    "rank": 152,
    "tier": "Tier 9 (Day 3 Depth)",
-   "slug": "zy-alexander"
+   "slug": "zy-alexander",
+   "action": "players/2025/zy-alexander-action.webp",
+   "action_w": 299,
+   "headshot": "players/2025/zy-alexander-headshot.webp",
+   "logo": "logos/99.png"
   },
   {
    "name": "Kevin Winston Jr",
@@ -33391,7 +33967,11 @@
    ],
    "rank": 17,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "kevin-winston-jr"
+   "slug": "kevin-winston-jr",
+   "action": "players/2025/kevin-winston-jr-action.webp",
+   "action_w": 293,
+   "headshot": "players/2025/kevin-winston-jr-headshot.webp",
+   "logo": "logos/213.png"
   },
   {
    "name": "Nick Emmanwori",
@@ -33610,7 +34190,11 @@
    ],
    "rank": 21,
    "tier": "Tier 3 (Borderline 1st Round)",
-   "slug": "nick-emmanwori"
+   "slug": "nick-emmanwori",
+   "action": "players/2025/nick-emmanwori-action.webp",
+   "action_w": 356,
+   "headshot": "players/2025/nick-emmanwori-headshot.webp",
+   "logo": "logos/2579.png"
   },
   {
    "name": "Malaki Starks",
@@ -33829,7 +34413,11 @@
    ],
    "rank": 30,
    "tier": "Tier 4 (Day 2 Studs)",
-   "slug": "malaki-starks"
+   "slug": "malaki-starks",
+   "action": "players/2025/malaki-starks-action.webp",
+   "action_w": 339,
+   "headshot": "players/2025/malaki-starks-headshot.webp",
+   "logo": "logos/61.png"
   },
   {
    "name": "Andrew Mukuba",
@@ -34044,7 +34632,11 @@
    ],
    "rank": 49,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "andrew-mukuba"
+   "slug": "andrew-mukuba",
+   "action": "players/2025/andrew-mukuba-action.webp",
+   "action_w": 374,
+   "headshot": "players/2025/andrew-mukuba-headshot.webp",
+   "logo": "logos/251.png"
   },
   {
    "name": "Xavier Watts",
@@ -34267,7 +34859,11 @@
    ],
    "rank": 56,
    "tier": "Tier 5 (Day 2 Starters)",
-   "slug": "xavier-watts"
+   "slug": "xavier-watts",
+   "action": "players/2025/xavier-watts-action.webp",
+   "action_w": 474,
+   "headshot": "players/2025/xavier-watts-headshot.webp",
+   "logo": "logos/87.png"
   },
   {
    "name": "Jonas Sanker",
@@ -34482,7 +35078,11 @@
    ],
    "rank": 75,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "jonas-sanker"
+   "slug": "jonas-sanker",
+   "action": "players/2025/jonas-sanker-action.webp",
+   "action_w": 352,
+   "headshot": "players/2025/jonas-sanker-headshot.webp",
+   "logo": "logos/258.png"
   },
   {
    "name": "Lathan Ransom",
@@ -34697,7 +35297,11 @@
    ],
    "rank": 88,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "lathan-ransom"
+   "slug": "lathan-ransom",
+   "action": "players/2025/lathan-ransom-action.webp",
+   "action_w": 350,
+   "headshot": "players/2025/lathan-ransom-headshot.webp",
+   "logo": "logos/194.png"
   },
   {
    "name": "Billy Bowman Jr",
@@ -34916,7 +35520,11 @@
    ],
    "rank": 92,
    "tier": "Tier 6 (Late Day 2)",
-   "slug": "billy-bowman-jr"
+   "slug": "billy-bowman-jr",
+   "action": "players/2025/billy-bowman-jr-action.webp",
+   "action_w": 286,
+   "headshot": "players/2025/billy-bowman-jr-headshot.webp",
+   "logo": "logos/201.png"
   },
   {
    "name": "Upton Stout",
@@ -35135,7 +35743,11 @@
    ],
    "rank": 118,
    "tier": "Tier 7 (Potential Roles)",
-   "slug": "upton-stout"
+   "slug": "upton-stout",
+   "action": "players/2025/upton-stout-action.webp",
+   "action_w": 363,
+   "headshot": "players/2025/upton-stout-headshot.webp",
+   "logo": "logos/98.png"
   },
   {
    "name": "Sebastian Castro",
@@ -35358,7 +35970,11 @@
    ],
    "rank": 130,
    "tier": "Tier 8 (Probable Backups)",
-   "slug": "sebastian-castro"
+   "slug": "sebastian-castro",
+   "action": "players/2025/sebastian-castro-action.webp",
+   "action_w": 346,
+   "headshot": "players/2025/sebastian-castro-headshot.webp",
+   "logo": "logos/2294.png"
   }
  ]
 }

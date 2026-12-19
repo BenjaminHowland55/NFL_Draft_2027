@@ -665,6 +665,16 @@ a.position:hover {
   flex: none;
 }
 
+.action-inset {
+  float: right;
+  max-width: 46%;
+  height: auto;
+  margin: 0 0 14px 24px;
+  border: 1px solid var(--border);
+}
+
+.report-summary::after { content: ""; display: block; clear: both; }
+
 .team-logo-sm {
   width: 30px;
   height: 30px;
@@ -688,6 +698,7 @@ a.position:hover {
   .team-logo { width: 56px; height: 56px; }
   .player-ident { gap: 14px; }
   .headshot { height: 120px; }
+  .action-inset { float: none; display: block; width: 100% !important; max-width: 100%; margin: 0 0 16px; }
 }
 
 .player-sub {

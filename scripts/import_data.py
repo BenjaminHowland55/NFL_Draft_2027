@@ -551,6 +551,7 @@ def build_year(year):
             owner_of_file[f] = p
         if reports:
             p["reports"] = reports
+            p["_report_files"] = [f for _, f in found]
 
     for p in players:
         attach_reports(p)
@@ -586,12 +587,21 @@ def build_year(year):
     used_files = set(owner_of_file)
 
     # Slugs (unique within the year)
-    seen = {}
+    seen, kept_photos, photo_notes = {}, set(), []
     for p in players:
         base = slugify(p["name"])
         seen[base] = seen.get(base, 0) + 1
         p["slug"] = base if seen[base] == 1 else f"{base}-{seen[base]}"
         p.pop("report_link", None)
+        # Photos pasted into the report (the main report first, else any other report of his)
+        pics = next((ph for ph in map(media.docx_photos, p.pop("_report_files", [])) if ph), {})
+        if pics:
+            p.update(media.save_photos(year, p["slug"], pics, kept_photos))
+        elif p.get("reports"):
+            photo_notes.append(p["name"])
+        if p.get("reports"):
+            p["logo"] = media.team_logo(p.get("school"))
+    media.drop_stale_photos(year, kept_photos)
     for e in board_out:
         p = e.pop("player")
         e["slug"] = p["slug"] if p else None
@@ -617,6 +627,8 @@ def build_year(year):
         print(f"[{year}]   report files not linked to any sheet row ({len(orphans)}): {', '.join(orphans)}")
     for n in match_notes:
         print(f"[{year}]   near-spelling match: {n}")
+    if photo_notes:
+        print(f"[{year}]   reports without the usual logo/action/headshot pictures ({len(photo_notes)}): {', '.join(photo_notes)}")
     return True
 
 

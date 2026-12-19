@@ -7,7 +7,8 @@ public/static/logos/<team id>.png.
 Player photos: the user saves pictures in Desktop/DRAFT/2027/Photos (flat or in subfolders) or next to
 the report, named after the player: "Charlie Becker 1.png" is the headshot, "Charlie Becker 2.jpg" the
 in-uniform action shot. They are shrunk to at most PHOTO_MAX pixels on the long side and saved as
-public/static/players/<year>/<slug>-headshot.png and <slug>-action.jpg.
+public/static/players/<year>/<slug>-headshot.webp and <slug>-action.webp.
+For 2025/2026 the pictures already pasted into each report are used (docx_photos).
 """
 import json
 import re
@@ -45,9 +46,15 @@ def _teams():
     return _team_index
 
 
+# Abbreviations used in the 2025/2026 workbooks that the CFBD team list doesn't know
+SCHOOL_ALIASES = {"central ark": "Central Arkansas", "s carolina": "South Carolina", "w kentucky": "Western Kentucky",
+                  "penn st": "Penn State", "virginia t": "Virginia Tech"}
+
+
 def team_logo(school):
     """Static path of the school's logo (e.g. 'logos/194.png'), downloading it the first time; None if unknown."""
-    t = _teams().get(_key(school)) if school else None
+    k = _key(school) if school else ""
+    t = _teams().get(k) or _teams().get(_key(SCHOOL_ALIASES.get(k, ""))) if school else None
     if not t:
         return None
     rel = f"logos/{t['id']}.png"
@@ -85,36 +92,64 @@ def index_photos(*roots):
     return found
 
 
+def docx_photos(path):
+    """Pictures pasted into a 2025/2026 report: always [team logo, action shot, headshot] in document
+    order (the logo is skipped; logos come from team_logo). Returns {"action": .., "headshot": ..} as
+    (docx path, image bytes), or {} if the report doesn't have exactly those three pictures."""
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        doc = z.read("word/document.xml").decode("utf8")
+        rels = z.read("word/_rels/document.xml.rels").decode("utf8")
+        target = {}
+        for tag in re.findall(r"<Relationship [^>]*>", rels):
+            i, t_ = re.search(r'Id="([^"]+)"', tag), re.search(r'Target="([^"]+)"', tag)
+            if i and t_:
+                target[i.group(1)] = t_.group(1)
+        ids = re.findall(r'r:embed="([^"]+)"', doc)
+        if len(ids) != 3 or not all(i in target for i in ids):
+            return {}
+        return {"action": (Path(path), z.read("word/" + target[ids[1]])),
+                "headshot": (Path(path), z.read("word/" + target[ids[2]]))}
+
+
 def _open(src):
+    """src: an image file, or (docx path, image bytes) from docx_photos."""
+    import io
     from PIL import Image, ImageOps
-    im = Image.open(src)
+    im = Image.open(io.BytesIO(src[1])) if isinstance(src, tuple) else Image.open(src)
     im = ImageOps.exif_transpose(im)
     im.thumbnail((PHOTO_MAX, PHOTO_MAX))
     return im
 
 
 def save_photos(year, slug, found, keep):
-    """Write the player's headshot (PNG, transparency kept) and action shot (JPEG) to
-    public/static/players/<year>/; returns {"headshot": path, "action": path}. Adds file names to `keep`."""
+    """Write the player's headshot (transparent background kept, trimmed) and action shot to
+    public/static/players/<year>/ as WebP. Returns {"headshot": path, "action": path, "action_w": px}.
+    Adds the file names to `keep`."""
+    from PIL import Image
+
     out_dir = STATIC / "players" / str(year)
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths = {}
+    out = {}
     for kind, src in sorted((found or {}).items()):
-        ext = "png" if kind == "headshot" else "jpg"
-        dest = out_dir / f"{slug}-{kind}.{ext}"
+        dest = out_dir / f"{slug}-{kind}.webp"
         keep.add(dest.name)
-        if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
+        src_file = src[0] if isinstance(src, tuple) else src
+        if not dest.exists() or dest.stat().st_mtime < src_file.stat().st_mtime:
             im = _open(src)
             if kind == "headshot":
                 im = im.convert("RGBA")
                 box = im.getchannel("A").getbbox()  # trim empty transparent margins
                 if box:
                     im = im.crop(box)
-                im.save(dest, "PNG", optimize=True)
+                im.save(dest, "WEBP", quality=85, method=6)
             else:
-                im.convert("RGB").save(dest, "JPEG", quality=85, optimize=True, progressive=True)
-        paths[kind] = f"players/{year}/{dest.name}"
-    return paths
+                im.convert("RGB").save(dest, "WEBP", quality=82, method=6)
+        out[kind] = f"players/{year}/{dest.name}"
+        if kind == "action":
+            with Image.open(dest) as im:
+                out["action_w"] = im.width
+    return out
 
 
 def drop_stale_photos(year, keep):

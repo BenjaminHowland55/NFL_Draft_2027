@@ -190,8 +190,9 @@
     }
    ],
    "logo": "logos/84.png",
-   "action": "players/2027/charlie-becker-action.jpg",
-   "headshot": "players/2027/charlie-becker-headshot.png"
+   "action": "players/2027/charlie-becker-action.webp",
+   "action_w": 1000,
+   "headshot": "players/2027/charlie-becker-headshot.webp"
   },
   {
    "name": "Jeremiah Smith",
@@ -371,8 +372,9 @@
     }
    ],
    "logo": "logos/194.png",
-   "action": "players/2027/jeremiah-smith-action.jpg",
-   "headshot": "players/2027/jeremiah-smith-headshot.png"
+   "action": "players/2027/jeremiah-smith-action.webp",
+   "action_w": 640,
+   "headshot": "players/2027/jeremiah-smith-headshot.webp"
   }
  ]
 }
