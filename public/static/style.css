@@ -634,6 +634,44 @@ a.position:hover {
   flex-wrap: wrap;
 }
 
+.player-ident {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.team-logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex: none;
+}
+
+.player-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+}
+
+.player-photos.count-1 { grid-template-columns: minmax(0, 560px); }
+
+.player-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .team-logo { width: 56px; height: 56px; }
+  .player-ident { gap: 14px; }
+  .player-photos { gap: 8px; }
+}
+
 .player-sub {
   margin: 10px 0 0;
   font-weight: 600;

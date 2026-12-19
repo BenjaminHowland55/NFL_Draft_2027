@@ -26,6 +26,9 @@ from urllib.parse import unquote
 import docx
 import openpyxl
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import media  # noqa: E402  team logos and player photos
+
 DESKTOP = Path.home() / "OneDrive" / "Desktop"
 REPO = Path(__file__).resolve().parents[1]
 OUT_DIR = REPO / "app" / "data"
@@ -454,6 +457,7 @@ def build_from_watchlist(year):
         for r in rows:
             by_name[name_key(r["name"])] = {**r, "group": pos}
     files = index_reports(src["reports"])
+    photos, kept_photos = media.index_photos(src["reports"]), set()
     players, notes, seen = [], [], {}
     for key, found in sorted(files.items()):
         main = found[0][1]
@@ -479,14 +483,20 @@ def build_from_watchlist(year):
         name = w["name"] if w else stem
         base = slugify(name)
         seen[base] = seen.get(base, 0) + 1
+        slug = base if seen[base] == 1 else f"{base}-{seen[base]}"
+        school = (w or {}).get("school")
+        pics = photos.get(media._key(stem)) or photos.get(media._key(name)) or []
         players.append({
-            "name": name, "slug": base if seen[base] == 1 else f"{base}-{seen[base]}",
+            "name": name, "slug": slug,
             "group": folder if folder in POSITION_SHEETS else (w or {}).get("group"),
             "position": folder if folder in POSITION_SHEETS else (w or {}).get("group"),
-            "school": (w or {}).get("school"), "class": (w or {}).get("yr"),
+            "school": school, "class": (w or {}).get("yr"),
             "height": (w or {}).get("ht"), "weight": (w or {}).get("wt"),
             "grade": grade, "reports": reports,
+            "logo": media.team_logo(school),
+            "photos": media.save_photos(year, slug, pics, kept_photos),
         })
+    media.drop_stale_photos(year, kept_photos)
     data = {"year": year, "reports_only": True, "tiers": [], "big_board": [], "players": players}
     out = OUT_DIR / f"{year}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

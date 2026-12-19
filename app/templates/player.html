@@ -27,6 +27,8 @@
 </nav>
 
 <header class="player-head">
+  <div class="player-ident">
+  {% if player.logo %}<img class="team-logo" src="{{ url_for('static', filename=player.logo) }}" alt="{{ player.school }}" width="88" height="88">{% endif %}
   <div class="player-id">
     <p class="eyebrow{% if player.tier_num %} tier-{{ player.tier_num }}{% endif %}">
       {% if player.rank %}#{{ player.rank }} Overall{% endif %}
@@ -37,6 +39,7 @@
     <p class="player-sub">
       {{ player.position or '' }}{% if player.school %} · {{ player.school }}{% endif %}{% if player.age %} · Age {{ player.age }} at draft{% elif player['class'] %} · {{ player['class']|yr }}{% endif %}
     </p>
+  </div>
   </div>
   <div class="player-grade{% if player.tier_num %} tier-{{ player.tier_num }}{% endif %}">
     <span class="grade-value">{{ player.grade|grade }}</span>
@@ -50,6 +53,14 @@
     {% endif %}
   </div>
 </header>
+
+{% if player.photos %}
+<div class="player-photos count-{{ player.photos|length }}">
+  {% for ph in player.photos %}
+  <img src="{{ url_for('static', filename=ph) }}" alt="{{ player.name }}" loading="lazy">
+  {% endfor %}
+</div>
+{% endif %}
 
 <dl class="stat-strip">
   <div><dt>Height</dt><dd>{{ player.height or '—' }}</dd></div>
