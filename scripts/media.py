@@ -4,10 +4,10 @@ Team logos: from the CollegeFootballData team list (cached at watchlist_sources/
 by a one-time API call). Each school's logo is downloaded once from CFBD's logo CDN to
 public/static/logos/<team id>.png.
 
-Player photos: the user saves pictures next to the report, in the same position folder, named after
-the player: "Charlie Becker 1.jpg", "Charlie Becker 2.png" (or just "Charlie Becker.jpg").
-They are shrunk to at most PHOTO_MAX pixels on the long side and saved as
-public/static/players/<year>/<slug>-<n>.jpg.
+Player photos: the user saves pictures in Desktop/DRAFT/2027/Photos (flat or in subfolders) or next to
+the report, named after the player: "Charlie Becker 1.png" is the headshot, "Charlie Becker 2.jpg" the
+in-uniform action shot. They are shrunk to at most PHOTO_MAX pixels on the long side and saved as
+public/static/players/<year>/<slug>-headshot.png and <slug>-action.jpg.
 """
 import json
 import re
@@ -20,8 +20,8 @@ STATIC = REPO / "public" / "static"
 TEAMS = REPO.parent / "watchlist_sources" / "cfbd_cache" / "teams_all.json"
 LOGO_SIZE = 128  # CFBD serves 48/64/96/128/256/500
 PHOTO_MAX = 1000
-PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp"}
-NUMBERED = re.compile(r"^(.*?)\s*\d+$")  # "Charlie Becker 2" -> "Charlie Becker"
+PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif"}
+NUMBERED = re.compile(r"^(.*?)\s*(\d+)$")  # "Charlie Becker 2" -> ("Charlie Becker", "2")
 
 
 def _key(s):
@@ -65,41 +65,55 @@ def team_logo(school):
     return rel
 
 
-def index_photos(root):
-    """name key -> photo files (sorted), from <root>/<POS>/<Name>[ n].jpg|png|webp."""
+def index_photos(*roots):
+    """name key -> {"headshot": file, "action": file}, from photos anywhere under the given folders
+    (the Photos folder, flat or in subfolders, or next to the reports).
+    "Name 1" is the headshot, "Name 2" (or just "Name") the in-uniform action shot.
+    Spaces or underscores both work: "Charlie_Becker_1.png" = "Charlie Becker 1.png"."""
     found = {}
-    if not root or not Path(root).exists():
-        return found
-    for p in sorted(Path(root).glob("*/*")):
-        if p.suffix.lower() not in PHOTO_EXT or p.name.startswith(("~$", ".")):
+    for root in roots:
+        if not root or not Path(root).exists():
             continue
-        m = NUMBERED.match(p.stem)
-        found.setdefault(_key(m.group(1) if m else p.stem), []).append(p)
+        for p in sorted(Path(root).rglob("*")):
+            if p.suffix.lower() not in PHOTO_EXT or p.name.startswith(("~$", ".")):
+                continue
+            stem = p.stem.replace("_", " ").strip()
+            m = NUMBERED.match(stem)
+            name, n = (m.group(1), m.group(2)) if m else (stem, None)
+            kind = "headshot" if n == "1" else "action"
+            found.setdefault(_key(name), {}).setdefault(kind, p)
     return found
 
 
-def save_photos(year, slug, files, keep):
-    """Shrink each photo into public/static/players/<year>/; returns their static paths. Adds them to `keep`."""
+def _open(src):
     from PIL import Image, ImageOps
+    im = Image.open(src)
+    im = ImageOps.exif_transpose(im)
+    im.thumbnail((PHOTO_MAX, PHOTO_MAX))
+    return im
 
+
+def save_photos(year, slug, found, keep):
+    """Write the player's headshot (PNG, transparency kept) and action shot (JPEG) to
+    public/static/players/<year>/; returns {"headshot": path, "action": path}. Adds file names to `keep`."""
     out_dir = STATIC / "players" / str(year)
     out_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for n, src in enumerate(files, 1):
-        dest = out_dir / f"{slug}-{n}.jpg"
+    paths = {}
+    for kind, src in sorted((found or {}).items()):
+        ext = "png" if kind == "headshot" else "jpg"
+        dest = out_dir / f"{slug}-{kind}.{ext}"
         keep.add(dest.name)
         if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
-            with Image.open(src) as im:
-                im = ImageOps.exif_transpose(im)
-                if im.mode in ("RGBA", "LA", "P"):
-                    im = im.convert("RGBA")
-                    bg = Image.new("RGB", im.size, (255, 255, 255))
-                    bg.paste(im, mask=im.split()[-1])
-                    im = bg
-                im = im.convert("RGB")
-                im.thumbnail((PHOTO_MAX, PHOTO_MAX))
-                im.save(dest, "JPEG", quality=85, optimize=True, progressive=True)
-        paths.append(f"players/{year}/{dest.name}")
+            im = _open(src)
+            if kind == "headshot":
+                im = im.convert("RGBA")
+                box = im.getchannel("A").getbbox()  # trim empty transparent margins
+                if box:
+                    im = im.crop(box)
+                im.save(dest, "PNG", optimize=True)
+            else:
+                im.convert("RGB").save(dest, "JPEG", quality=85, optimize=True, progressive=True)
+        paths[kind] = f"players/{year}/{dest.name}"
     return paths
 
 
@@ -107,6 +121,6 @@ def drop_stale_photos(year, keep):
     """Remove photos whose source picture was deleted or renamed."""
     out_dir = STATIC / "players" / str(year)
     if out_dir.exists():
-        for f in out_dir.glob("*.jpg"):
-            if f.name not in keep:
+        for f in out_dir.iterdir():
+            if f.is_file() and f.name not in keep:
                 f.unlink()

@@ -38,7 +38,8 @@ SOURCES = {
     2025: {"workbook": DESKTOP / "DRAFT/2025/2025 NFL Draft Prospects.xlsx", "reports": DESKTOP / "DRAFT/Scouting Reports"},
     2026: {"workbook": DESKTOP / "2026 Draft/2026 NFL Draft.xlsx", "reports": DESKTOP / "2026 Draft"},
     # No 2027 workbook yet: header details come from the watch list (scripts/watchlist.py).
-    2027: {"workbook": None, "watchlist": OUT_DIR / "2027_watchlist.json", "reports": DESKTOP / "DRAFT/2027/Scouting Reports"},
+    2027: {"workbook": None, "watchlist": OUT_DIR / "2027_watchlist.json", "reports": DESKTOP / "DRAFT/2027/Scouting Reports",
+           "photos": DESKTOP / "DRAFT/2027/Photos"},
 }
 
 POSITION_SHEETS = ["QB", "RB", "WR", "TE", "OT", "IOL", "IDL", "EDGE", "LB", "CB", "SAF"]
@@ -457,7 +458,7 @@ def build_from_watchlist(year):
         for r in rows:
             by_name[name_key(r["name"])] = {**r, "group": pos}
     files = index_reports(src["reports"])
-    photos, kept_photos = media.index_photos(src["reports"]), set()
+    photos, kept_photos = media.index_photos(src.get("photos"), src["reports"]), set()
     players, notes, seen = [], [], {}
     for key, found in sorted(files.items()):
         main = found[0][1]
@@ -485,7 +486,7 @@ def build_from_watchlist(year):
         seen[base] = seen.get(base, 0) + 1
         slug = base if seen[base] == 1 else f"{base}-{seen[base]}"
         school = (w or {}).get("school")
-        pics = photos.get(media._key(stem)) or photos.get(media._key(name)) or []
+        pics = photos.get(media._key(stem)) or photos.get(media._key(name)) or {}
         players.append({
             "name": name, "slug": slug,
             "group": folder if folder in POSITION_SHEETS else (w or {}).get("group"),
@@ -494,7 +495,7 @@ def build_from_watchlist(year):
             "height": (w or {}).get("ht"), "weight": (w or {}).get("wt"),
             "grade": grade, "reports": reports,
             "logo": media.team_logo(school),
-            "photos": media.save_photos(year, slug, pics, kept_photos),
+            **media.save_photos(year, slug, pics, kept_photos),
         })
     media.drop_stale_photos(year, kept_photos)
     data = {"year": year, "reports_only": True, "tiers": [], "big_board": [], "players": players}

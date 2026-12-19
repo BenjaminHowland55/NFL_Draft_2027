@@ -647,29 +647,47 @@ a.position:hover {
   flex: none;
 }
 
-.player-photos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 28px 0 0;
+/* Headshot cutout standing on the header's bottom rule; action shot as a wide banner below */
+.player-head.has-headshot {
+  align-items: flex-end;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0;
 }
 
-.player-photos.count-1 { grid-template-columns: minmax(0, 560px); }
+.player-head.has-headshot .player-ident { align-items: flex-end; }
+.player-head.has-headshot .player-id { padding-bottom: 18px; }
+.player-head.has-headshot .player-grade { padding-bottom: 18px; }
 
-.player-photos img {
+.headshot {
+  display: block;
+  height: 190px;
+  width: auto;
+  flex: none;
+}
+
+.team-logo-sm {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: -8px;
+  margin-right: 4px;
+}
+
+.action-shot {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
+  max-height: 480px;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center 30%;
+  margin: 28px 0 0;
   border: 1px solid var(--border);
-  background: var(--surface);
 }
 
 @media (max-width: 640px) {
   .team-logo { width: 56px; height: 56px; }
   .player-ident { gap: 14px; }
-  .player-photos { gap: 8px; }
+  .headshot { height: 120px; }
 }
 
 .player-sub {
