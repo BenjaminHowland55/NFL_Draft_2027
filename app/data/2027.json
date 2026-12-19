@@ -5,6 +5,192 @@
  "big_board": [],
  "players": [
   {
+   "name": "Charlie Becker",
+   "slug": "charlie-becker",
+   "group": "WR",
+   "position": "WR",
+   "school": "Indiana",
+   "class": "3rd",
+   "height": "6'4\"",
+   "weight": 208,
+   "grade": 8.71,
+   "reports": [
+    {
+     "sections": [
+      {
+       "title": "How He Wins",
+       "raw_title": "How He Wins",
+       "body": [
+        {
+         "text": "Does an excellent job using leverage in his routes to work the defender",
+         "bullet": true
+        },
+        {
+         "text": "Body control and pace control stand out. He understands timing and where he needs to be",
+         "bullet": true
+        },
+        {
+         "text": "He is such a slippery mover, can glide past defenders with speed and shiftiness",
+         "bullet": true
+        },
+        {
+         "text": "Does a good job to consistently catch with his hands; he has very strong hands",
+         "bullet": true
+        },
+        {
+         "text": "Excellent contested catcher, stays focused with the ball in the air",
+         "bullet": true
+        },
+        {
+         "text": "Has a quick, smooth release",
+         "bullet": true
+        },
+        {
+         "text": "Savvy vertical threat who has the juice",
+         "bullet": true
+        },
+        {
+         "text": "Simply gets open a lot",
+         "bullet": true
+        }
+       ]
+      },
+      {
+       "title": "Where He Struggles",
+       "raw_title": "Where He Struggles",
+       "body": [
+        {
+         "text": "Although he is a willing blocker, he displays poor technique and subpar strength in the blocking game",
+         "bullet": true
+        },
+        {
+         "text": "Lacks physicality through the play, can often get stuck when physical corners get their hands on him",
+         "bullet": true
+        },
+        {
+         "text": "Not quite as hard to tackle as you’d expect from someone who is 6’4",
+         "bullet": true
+        },
+        {
+         "text": "Not an elite runner after the catch, can generate yards but is generally better before the catch",
+         "bullet": true
+        }
+       ]
+      },
+      {
+       "title": "Scheme Fit & NFL Role",
+       "raw_title": "Scheme Fit & NFL Role",
+       "body": [
+        {
+         "text": "He exhibits excellent traits for a Z Receiver in the NFL. His quickness and speed make him a prime candidate for motion plays, crossers, and deep balls. He lacks the elite physicality for an X receiver, but due to his excellent releases he probably could move there. He is versatile and would be an excellent big slot as well.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Summary",
+       "raw_title": "Summary",
+       "body": [
+        {
+         "text": "Charlie Becker is a smooth, savvy receiver from Indiana. Tall and lanky, Becker plays with such grace and speed that it is easy to see why he is so well-liked. He has smooth releases and he uses leverage and agility to make his routes unguardable. He lacks elite physicality and can often get stuck if physical corners get their hands on him, however, he is a hard man to get hands on. He thrives as a deep threat, where he can use his ball skills and body control to pluck the ball out of the air. He is excellent in contested situations, as he always comes down with the football. After the catch, he displays good speed and shiftiness, but he is surprisingly easy to take down and lacks elite vision. He is a very versatile player that will likely become a number one X receiver someday, but I believe his best role currently is as a Z receiver, where he can be involved in motion plays and deep balls.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Injury / Character",
+       "raw_title": "Injury / Character",
+       "body": [
+        {
+         "text": "Two hamstring injuries in two offseasons",
+         "bullet": true
+        },
+        {
+         "text": "Excellent Character",
+         "bullet": true
+        },
+        {
+         "text": "First team All-American",
+         "bullet": true
+        }
+       ]
+      }
+     ],
+     "traits": [
+      {
+       "title": "Frame",
+       "raw_title": "Frame",
+       "body": [
+        {
+         "text": "Lanky, tall frame with very long arms and legs. He is a little skinnier than you’d like but still appears well-built.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Athleticism",
+       "raw_title": "Athleticism",
+       "body": [
+        {
+         "text": "Displays excellent athleticism. He is a smooth mover who has fantastic quickness and speed.",
+         "bullet": false
+        }
+       ]
+      },
+      {
+       "title": "Strength",
+       "raw_title": "Strength",
+       "body": [
+        {
+         "text": "Lacks elite strength for a bigger player. He definitely has some room to improve in this category.",
+         "bullet": false
+        }
+       ]
+      }
+     ],
+     "profiles": [],
+     "combine": [
+      {
+       "label": "40 yd Dash",
+       "value": ""
+      },
+      {
+       "label": "Vertical",
+       "value": ""
+      },
+      {
+       "label": "Broad",
+       "value": ""
+      },
+      {
+       "label": "Bench",
+       "value": ""
+      },
+      {
+       "label": "Shuttle",
+       "value": ""
+      },
+      {
+       "label": "3-Cone",
+       "value": ""
+      }
+     ],
+     "grades": [
+      {
+       "label": "Grade",
+       "value": "8.71",
+       "note": "Round 1"
+      }
+     ],
+     "notes": [],
+     "format": "2027",
+     "games": "Ohio State (2026), Minnesota (2026)",
+     "label": null,
+     "source_file": "WR/Charlie Becker.docx"
+    }
+   ]
+  },
+  {
    "name": "Jeremiah Smith",
    "slug": "jeremiah-smith",
    "group": "WR",
