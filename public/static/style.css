@@ -1225,11 +1225,8 @@ html[data-look="paper"] .tier .rank-table td:first-child { box-shadow: inset 4px
 html[data-look="paper"] .tier .rank-table th:first-child { padding-left: 14px; }
 html[data-look="paper"] .tier + .tier { border-top: 0; }
 
-/* Year inks: each draft year gets its own accent */
-html[data-look="paper"][data-yearink][data-theme="broadcast"] { --accent: #9b1c1c; }
-html[data-look="paper"][data-yearink][data-theme="turf"] { --accent: #1f5f3a; }
-html[data-look="paper"][data-yearink][data-theme="ultraviolet"] { --accent: #5e2a6e; }
-html[data-look="paper"][data-yearink][data-theme="midnight"] { --accent: #1e3a6b; }
+/* Site ink: one navy for every year, matching the logo (public/static/logo.svg) */
+html[data-look="paper"][data-yearink] { --accent: #14284b; }
 html[data-look="paper"][data-yearink] .site-header { border-bottom-color: var(--accent); }
 html[data-look="paper"][data-yearink] .panel { border-top-color: var(--accent); }
 html[data-look="paper"][data-yearink] h1 { color: var(--accent); }
