@@ -347,10 +347,11 @@
     return this.package(s.team, s.own, target, pick, qb ? 1.45 : 1.3);
   };
 
-  // Offers to the user's team on the clock at `pick` (computer teams trading up into it).
+  // Offers to the user's team on the clock at `pick`: any team may want to trade up into it, including other
+  // teams the user runs (trades work the same however many teams the user picks).
   Engine.prototype.offers = function (pick) {
     var self = this;
-    var suitors = this.suitors(pick, this.isUser).filter(function (s) { return s.desire >= 0.7; });
+    var suitors = this.suitors(pick, function () { return false; }).filter(function (s) { return s.desire >= 0.7; });
     var qbSuitor = suitors.some(function (s) { return s.target.pos === "QB"; });
     var chance = 0.24 * (pick.round >= 4 ? 0.5 : 1);
     if (pick.pick <= TOP_ZONE) chance *= qbSuitor ? 2 : 0.6;
@@ -563,7 +564,7 @@
     state.offeredAt = {};
     $("#mk-search").value = "";
     $("#mk-speed").value = $("#mk-speed-setup").value;
-    $("#mk-propose").hidden = userCount() === 0 || userCount() === 32;
+    $("#mk-propose").hidden = userCount() === 0;
     show(room);
     renderFilters();
     renderBoard();
@@ -793,19 +794,33 @@
     return list.map(function (t) { return h("option", { value: t, selected: t === selected ? "selected" : null, text: teamName(t) }); });
   }
 
+  // The other side can be any team (even one you also run); it decides on the chart either way.
+  function fillThem() {
+    var e = state.engine, themSel = $("#mk-trade-them");
+    var others = Object.keys(TEAMS).filter(function (t) { return t !== trade.mine && e.assets(t).length; })
+                       .sort(function (a, b) { return teamName(a) < teamName(b) ? -1 : 1; });
+    if (others.indexOf(trade.them) < 0) trade.them = others[0];
+    themSel.textContent = "";
+    teamOptions(others, trade.them).forEach(function (o) { themSel.appendChild(o); });
+  }
+
   function openTrade() {
     var e = state.engine, p = current();
     var users = Object.keys(state.users).filter(function (t) { return e.assets(t).length; });
-    var cpus = Object.keys(TEAMS).filter(function (t) { return !state.users[t]; });
-    if (!users.length || !cpus.length) return;
+    if (!users.length) return;
     clearTimeout(state.timer);
+    users = sortedTeams(users);
     trade.mine = p && state.users[p.team] ? p.team : users[0];
-    trade.them = p && !state.users[p.team] ? p.team : cpus[0];
+    // Default partner: the computer team on the clock, else the next team to pick after mine
+    trade.them = p && p.team !== trade.mine ? p.team : null;
+    if (!trade.them) {
+      for (var i = e.cur; i < e.all.length; i++) if (e.all[i].team !== trade.mine && !e.all[i].player) { trade.them = e.all[i].team; break; }
+    }
     trade.give = {}; trade.get = {};
-    var mineSel = $("#mk-trade-mine"), themSel = $("#mk-trade-them");
-    mineSel.textContent = ""; themSel.textContent = "";
+    var mineSel = $("#mk-trade-mine");
+    mineSel.textContent = "";
     teamOptions(users, trade.mine).forEach(function (o) { mineSel.appendChild(o); });
-    teamOptions(cpus.sort(function (a, b) { return teamName(a) < teamName(b) ? -1 : 1; }), trade.them).forEach(function (o) { themSel.appendChild(o); });
+    fillThem();
     renderTrade();
     $("#mk-trade-result").textContent = "";
     dlg.showModal();
@@ -856,7 +871,7 @@
     $("#mk-trade-result").className = "mk-trade-result";
   }
 
-  $("#mk-trade-mine").addEventListener("change", function (ev) { trade.mine = ev.target.value; trade.give = {}; renderTrade(); });
+  $("#mk-trade-mine").addEventListener("change", function (ev) { trade.mine = ev.target.value; trade.give = {}; trade.get = {}; fillThem(); renderTrade(); });
   $("#mk-trade-them").addEventListener("change", function (ev) { trade.them = ev.target.value; trade.get = {}; renderTrade(); });
   $("#mk-trade-send").addEventListener("click", function () {
     var e = state.engine;
