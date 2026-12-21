@@ -1379,7 +1379,7 @@ html[data-look="paper"][data-yearink] h1 { color: var(--accent); }
 /* "Yours" is marked in the logo's gold */
 #mock { --mine: #d4a24c; --mine-bg: color-mix(in srgb, #d4a24c 20%, var(--surface)); }
 .mk-you { font-family: var(--font-display); font-weight: 600; font-size: 0.8rem; color: var(--accent); }
-.mk-card.is-mine, .mk-chip.is-mine {
+.mk-card.is-mine {
   background: var(--mine-bg);
   border-color: var(--mine);
   box-shadow: inset 4px 0 0 var(--mine);
@@ -1404,23 +1404,6 @@ html[data-look="paper"][data-yearink] h1 { color: var(--accent); }
 .mk-arrow[disabled] { opacity: 0.35; cursor: default; }
 .mk-card.is-dragging { opacity: 0.4; }
 .mk-card.is-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
-
-.mk-others { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-.mk-others:empty { display: none; }
-.mk-others-label { font-size: 0.9rem; color: var(--muted); margin-right: 4px; }
-.mk-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 6px;
-  font: inherit;
-  font-size: 0.9rem;
-  color: inherit;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  cursor: pointer;
-}
-.mk-chip:hover { border-color: var(--accent); }
 
 .mk-settings {
   display: flex;
@@ -1578,3 +1561,58 @@ html[data-look="paper"][data-yearink] h1 { color: var(--accent); }
   .mk-team { font-size: 0.85rem; }
   .mk-via { font-size: 0.72rem; }
 }
+
+/* Mock draft: teams without a 1st-round pick, at the end of the grid */
+.mk-card.is-later .mk-pick { font-size: 1.15rem; }
+
+/* Trade offers, trade log, trade builder */
+.mk-offers { display: grid; gap: 8px; margin-top: 14px; }
+.mk-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 12px 14px;
+  background: var(--mine-bg);
+  border: 1px solid var(--mine);
+  border-left: 4px solid var(--mine);
+}
+.mk-offer-text { flex: 1 1 260px; min-width: 0; }
+.mk-offer-text p { margin: 0; }
+.mk-offer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.mk-offer-btns { display: flex; gap: 8px; }
+.mk-offer-btns .mk-btn-go { padding: 7px 18px; font-size: 0.95rem; }
+
+.mk-trades { margin-top: 14px; border-bottom: 1px solid var(--border); }
+.mk-trades summary { padding: 6px 0; font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+.mk-trades-list { margin: 0 0 10px; padding-left: 18px; font-size: 0.9rem; }
+.mk-trades-list li + li { margin-top: 4px; }
+.mk-trade-at { color: var(--muted); }
+.mk-result-trades { margin: 24px 0 6px; }
+
+.mk-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0 20px 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 0;
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.mk-dialog::backdrop { background: rgba(20, 40, 75, 0.35); }
+.mk-trade-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+@media (max-width: 600px) { .mk-trade-cols { grid-template-columns: 1fr; } }
+.mk-team-pick { display: flex; align-items: center; gap: 8px; }
+.mk-team-pick .mk-select { flex: 1; }
+.mk-assets { margin-top: 8px; border-top: 1px solid var(--border); }
+.mk-assets-year { margin: 8px 0 2px; font-size: 0.8rem; color: var(--muted); }
+.mk-asset { display: flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 0.95rem; cursor: pointer; }
+.mk-asset:hover { background: var(--surface-2); }
+.mk-asset-val { margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+.mk-asset input { accent-color: var(--accent); }
+.mk-trade-total { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
+.mk-trade-total strong { color: var(--text); }
+.mk-trade-result { margin: 0; font-weight: 600; }
+.mk-trade-result.is-ok { color: var(--good); }
+.mk-trade-result.is-no { color: var(--bad); }

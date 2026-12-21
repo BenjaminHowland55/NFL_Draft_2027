@@ -22,12 +22,11 @@
   </div>
   <p class="mk-hint" id="mk-order-hint" hidden>Drag a team to where you think it will pick, or use the arrows. Every round follows this order, and traded picks stay with the team that owns them.</p>
   <ol class="mk-grid" id="mk-grid" aria-label="First-round order"></ol>
-  <div class="mk-others" id="mk-others"></div>
 
   <div class="mk-settings">
     <label class="mk-field"><span>Rounds</span>
       <select class="mk-select" id="mk-rounds">
-        <option value="1">1 round</option><option value="2">2 rounds</option><option value="3" selected>3 rounds</option>
+        <option value="1" selected>1 round</option><option value="2">2 rounds</option><option value="3">3 rounds</option>
         <option value="4">4 rounds</option><option value="5">5 rounds</option><option value="6">6 rounds</option><option value="7">7 rounds</option>
       </select></label>
     <label class="mk-field"><span>Computer picks</span>
@@ -66,12 +65,18 @@
       <button type="button" class="mk-btn" id="mk-pause">Pause</button>
       <button type="button" class="mk-btn" id="mk-auto" hidden>Auto-pick for me</button>
       <button type="button" class="mk-btn" id="mk-undo" hidden>Undo my last pick</button>
+      <button type="button" class="mk-btn" id="mk-propose">Propose a trade</button>
       <label class="mk-field mk-field-inline"><span>Speed</span>
         <select class="mk-select" id="mk-speed">
           <option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option>
         </select></label>
       <button type="button" class="mk-btn mk-btn-quiet" id="mk-quit">Exit draft</button>
     </div>
+    <div class="mk-offers" id="mk-offers" aria-live="polite" hidden></div>
+    <details class="mk-trades" id="mk-trades" hidden>
+      <summary>Trades so far: <span id="mk-trades-count"></span></summary>
+      <ul class="mk-trades-list" id="mk-trades-list"></ul>
+    </details>
     <section class="panel mk-avail-panel">
       <div class="panel-head">
         <h2>Available players</h2>
@@ -107,6 +112,33 @@
   <div class="pos-tabs mk-result-tabs" id="mk-result-tabs"></div>
   <div id="mk-result-body"></div>
 </section>
+
+<dialog class="mk-dialog" id="mk-trade" aria-labelledby="mk-trade-title">
+  <div class="panel-head mk-head">
+    <h2 id="mk-trade-title">Propose a trade</h2>
+    <button type="button" class="mk-btn mk-btn-quiet" id="mk-trade-close">Close</button>
+  </div>
+  <p class="mk-hint">Values are from the Jimmy Johnson chart. A 2028 pick counts as the middle of the next round (a 2028 1st is worth pick 48). Teams moving down want a little over the chart, more for a top-10 pick.</p>
+  <div class="mk-trade-cols">
+    <div class="mk-trade-col">
+      <label class="mk-field"><span>You give, as</span>
+        <span class="mk-team-pick"><span id="mk-trade-mine-logo"></span><select class="mk-select" id="mk-trade-mine"></select></span></label>
+      <div id="mk-trade-give"></div>
+      <p class="mk-trade-total">Giving <strong id="mk-trade-give-total"></strong></p>
+    </div>
+    <div class="mk-trade-col">
+      <label class="mk-field"><span>You get, from</span>
+        <span class="mk-team-pick"><span id="mk-trade-them-logo"></span><select class="mk-select" id="mk-trade-them"></select></span></label>
+      <div id="mk-trade-get"></div>
+      <p class="mk-trade-total">Getting <strong id="mk-trade-get-total"></strong></p>
+    </div>
+  </div>
+  <div class="mk-go-row">
+    <p class="muted mk-count" id="mk-trade-balance"></p>
+    <button type="button" class="mk-btn mk-btn-go" id="mk-trade-send">Propose trade</button>
+  </div>
+  <p class="mk-trade-result" id="mk-trade-result" aria-live="polite"></p>
+</dialog>
 
 </div>
 <script id="mock-data" type="application/json">{{ mock|tojson }}</script>
