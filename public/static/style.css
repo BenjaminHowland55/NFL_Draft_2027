@@ -1610,6 +1610,7 @@ html[data-look="paper"][data-yearink] h1 { color: var(--accent); }
 .mk-asset { display: flex; align-items: center; gap: 8px; padding: 4px 2px; font-size: 0.95rem; cursor: pointer; }
 .mk-asset:hover { background: var(--surface-2); }
 .mk-asset-val { margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+.mk-asset-eq { font-size: 0.8rem; color: var(--muted); }
 .mk-asset input { accent-color: var(--accent); }
 .mk-trade-total { margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); }
 .mk-trade-total strong { color: var(--text); }

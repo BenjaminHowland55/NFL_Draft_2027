@@ -12,8 +12,8 @@
      (the rank uncertainty is the randomness, so no two mocks are the same)
    and the team takes the highest score.
 
-   Trades use the Jimmy Johnson chart. A 2028 pick counts as the middle of the next round down
-   (a 2028 1st = pick 48). The team moving up pays a little over the chart; see Engine.evaluate and
+   Trades use the Jimmy Johnson chart. 2028 picks are valued from where the team picks this year (see
+   futureValues): a bad team's 2028 pick is worth more than a good team's. The team moving up pays a little over the chart; see Engine.evaluate and
    Engine.rules for what computer teams will offer or accept. */
 (function () {
   "use strict";
@@ -49,15 +49,43 @@
     if (n <= 146) return 40 - 0.5 * (n - 132);
     return Math.max(1, Math.round((32.6 - 0.4 * (n - 147)) * 10) / 10);
   }
-  // 2028 picks: the middle of the next round down
-  var FUTURE_VALUE = [0, chart(48), chart(80), chart(112), chart(144), chart(176), chart(208), 1];
-  var TRADE_RATE = [0, 0.13, 0.07, 0.05, 0.04, 0.03, 0.03, 0.03];   // chance of a computer-computer trade per pick
+  // 2028 picks. Teams drift back toward the middle: only about a third of a team's distance from average
+  // carries over to the next season (year-to-year win% correlation ~0.35). So a team picking #1 now projects
+  // to about #11 in 2028 and the team picking #32 to about #22, with a wide spread around that (sd ~8.6 picks).
+  // Each pick is valued across that whole range, then discounted for the year's wait so an average team's
+  // 2028 1st is worth pick 28 (a late 1st, roughly how teams have traded future 1sts in recent years).
+  var CARRY_OVER = 0.35, SPREAD = 8.6, AVG_FUTURE_1ST = 28;
+  function futureValues(slots) {           // slots: team -> its 1-32 spot in this year's order
+    function ev(proj, round) {
+      var tot = 0, w = 0;
+      for (var x = 1; x <= 32; x++) {
+        var k = Math.exp(-0.5 * Math.pow((x - proj) / SPREAD, 2));
+        tot += k * chart((round - 1) * 32 + x); w += k;
+      }
+      return tot / w;
+    }
+    function proj(s) { return 16.5 + CARRY_OVER * (s - 16.5); }
+    var discount = chart(AVG_FUTURE_1ST) / ev(16.5, 1);
+    var out = {};
+    Object.keys(slots).forEach(function (t) {
+      out[t] = [0];
+      for (var r = 1; r <= 7; r++) out[t].push(Math.max(1, Math.round(ev(proj(slots[t]), r) * discount)));
+    });
+    return out;
+  }
+  // The 2027 pick whose chart value is closest to v (for "about pick N" hints)
+  function equivPick(v) {
+    var best = 1;
+    for (var n = 1; n <= 257; n++) if (Math.abs(chart(n) - v) < Math.abs(chart(best) - v)) best = n;
+    return best;
+  }
+  var TRADE_RATE = [0, 0.12, 0.07, 0.05, 0.04, 0.03, 0.03, 0.03];   // chance of a computer-computer trade per pick
   var OFFER_WINDOW = [0, 12, 14, 18, 20, 20, 20, 20];              // how far back a team trading up can come from
   // Quarterbacks drive trades at the top. 2016-2025: about 10 of 13 trade-ups into the top 10 were for a QB
   // (Goff, Wentz, Trubisky, Mahomes, Darnold, Allen, Rosen, Lance, Young, McCarthy; not: Bush, Anderson, Hunter).
   var TOP_ZONE = 10;              // picks where non-QB trade-ups are rare
   var TOP_NON_QB = 0.8;          // how much less a team wants to move into the top 10 for anyone but a QB
-  var TOP_RATE = { qb: 0.22, other: 0.3 };   // computer-computer trade chance at a top-10 pick, with / without a QB suitor
+  var TOP_RATE = { qb: 0.17, other: 0.24 };   // computer-computer trade chance at a top-10 pick, with / without a QB suitor
   var QB_EXTRA = 0.08;            // a team moving up for a QB pays this much more over the chart
 
   function gauss() {
@@ -78,8 +106,14 @@
     this.picks = this.all.filter(function (p) { return p.round <= opts.rounds; });
     this.future = [];
     var self = this;
+    // Each team's spot in this year's order (the custom order if there is one) projects its 2028 picks
+    var slots = {};
+    (opts.slotOrder || data.order.filter(function (p) { return p.round === 1 && !p.comp; }).map(function (p) { return p.from; }))
+      .forEach(function (t, i) { slots[t] = i + 1; });
+    Object.keys(data.teams).forEach(function (t) { if (!slots[t]) slots[t] = 16.5; });
+    var fv = futureValues(slots);
     Object.keys(data.teams).forEach(function (t) {
-      for (var r = 1; r <= 7; r++) self.future.push({ id: "f" + t + r, year: 2028, round: r, from: t, team: t, team0: t });
+      for (var r = 1; r <= 7; r++) self.future.push({ id: "f" + t + r, year: 2028, round: r, from: t, team: t, team0: t, val: fv[t][r] });
     });
     this.byId = {};
     this.all.concat(this.future).forEach(function (a) { self.byId[a.id] = a; });
@@ -175,7 +209,7 @@
   };
 
   // ---------------- trades
-  Engine.prototype.value = function (a) { return a.year === 2028 ? FUTURE_VALUE[a.round] : chart(a.pick); };
+  Engine.prototype.value = function (a) { return a.year === 2028 ? a.val : chart(a.pick); };
 
   Engine.prototype.label = function (a) {
     if (a.year === 2028) return "2028 " + ORD[a.round] + (a.from !== a.team ? " (" + this.data.teams[a.from].nick + ")" : "");
@@ -353,7 +387,7 @@
     var self = this;
     var suitors = this.suitors(pick, function () { return false; }).filter(function (s) { return s.desire >= 0.7; });
     var qbSuitor = suitors.some(function (s) { return s.target.pos === "QB"; });
-    var chance = 0.24 * (pick.round >= 4 ? 0.5 : 1);
+    var chance = 0.2 * (pick.round >= 4 ? 0.5 : 1);
     if (pick.pick <= TOP_ZONE) chance *= qbSuitor ? 2 : 0.6;
     else if (qbSuitor) chance *= 1.4;
     if (!suitors.length || Math.random() > Math.min(chance, 0.85)) return [];
@@ -411,6 +445,7 @@
   window.MockEngine = Engine;
   window.MockEngine.POSITIONS = POSITIONS;
   window.MockEngine.chart = chart;
+  window.MockEngine.equivPick = equivPick;
 
   // ------------------------------------------------------------------ page
   var root = document.getElementById("mock");
@@ -838,6 +873,7 @@
           h("input", { type: "checkbox", id: id, checked: chosen[a.id] ? "checked" : null,
                        onchange: function (ev) { if (ev.target.checked) chosen[a.id] = true; else delete chosen[a.id]; renderTradeTotals(); } }),
           h("span", { text: e.label(a) }),
+          a.year === 2028 ? h("span", { class: "mk-asset-eq", text: "≈ pick " + equivPick(e.value(a)) }) : null,
           h("span", { class: "mk-asset-val", text: pts(e.value(a)) })));
       });
     });
