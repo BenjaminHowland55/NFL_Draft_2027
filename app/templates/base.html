@@ -23,6 +23,9 @@
     </div>
     <nav class="year-nav" aria-label="Draft years">
       <div class="wrap year-row">
+        <div class="nav-tab{% if active == 'mock' %} active{% endif %}">
+          <a class="year-btn" href="{{ url_for('index') }}" {% if active == 'mock' %}aria-current="page"{% endif %}>Mock Draft<span class="mk-tab-long">&nbsp;Simulator</span></a>
+        </div>
         {% for y in years %}
         <div class="year-menu{% if year == y %} active{% endif %}">
           <button type="button" class="year-btn" aria-expanded="false" aria-controls="year-menu-{{ y }}">

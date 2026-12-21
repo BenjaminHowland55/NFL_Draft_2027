@@ -182,10 +182,21 @@ def players_by_position(data, with_reports_only=False):
 
 @app.route("/")
 def index():
-    data = year_data(CURRENT_YEAR)
-    if not (data and data.get("board_by_tier")) and CURRENT_YEAR in WATCHLISTS:
-        return watch_list(CURRENT_YEAR)
-    return big_board(CURRENT_YEAR)
+    # The home page is the mock draft simulator.
+    return mock_draft()
+
+
+# Mock draft simulator: app/data/<year>_mock.json from scripts/mock_data.py (draft order, teams,
+# needs, player pool); the drafting itself runs in the browser (public/static/mock.js).
+MOCK_PATH = DATA_DIR / f"{CURRENT_YEAR}_mock.json"
+MOCK = json.loads(MOCK_PATH.read_text(encoding="utf-8")) if MOCK_PATH.exists() else None
+
+
+@app.route("/mock-draft")
+def mock_draft():
+    if not MOCK:
+        abort(404)
+    return render_template("mock_draft.html", mock=MOCK, active="mock")
 
 
 @app.route("/<int:year>")

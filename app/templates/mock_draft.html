@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Mock Draft Simulator · Ben's Big Board{% endblock %}
+
+{% block content %}
+<div id="mock" data-static="{{ url_for('static', filename='') }}" data-report="/{{ mock.year }}/player/">
+
+<section class="page-head">
+  <h1>{{ mock.year }} Mock Draft Simulator</h1>
+  <p class="lede">Pick the teams you want to draft for. The computer drafts for everyone else.</p>
+</section>
+
+{# ---------------- setup ---------------- #}
+<section id="mk-setup" class="panel mk-setup">
+  <div class="panel-head mk-head">
+    <h2>Choose your teams</h2>
+    <div class="mk-actions">
+      <button type="button" class="mk-btn" id="mk-select-all">Select all</button>
+      <button type="button" class="mk-btn" id="mk-edit" aria-pressed="false">Customize order</button>
+      <button type="button" class="mk-btn mk-btn-quiet" id="mk-reset" hidden>Reset order</button>
+    </div>
+  </div>
+  <p class="mk-hint" id="mk-order-hint" hidden>Drag a team to where you think it will pick, or use the arrows. Every round follows this order, and traded picks stay with the team that owns them.</p>
+  <ol class="mk-grid" id="mk-grid" aria-label="First-round order"></ol>
+  <div class="mk-others" id="mk-others"></div>
+
+  <div class="mk-settings">
+    <label class="mk-field"><span>Rounds</span>
+      <select class="mk-select" id="mk-rounds">
+        <option value="1">1 round</option><option value="2">2 rounds</option><option value="3" selected>3 rounds</option>
+        <option value="4">4 rounds</option><option value="5">5 rounds</option><option value="6">6 rounds</option><option value="7">7 rounds</option>
+      </select></label>
+    <label class="mk-field"><span>Computer picks</span>
+      <select class="mk-select" id="mk-style">
+        <option value="balanced" selected>Balanced</option>
+        <option value="bpa">Best player available</option>
+        <option value="needs">Team needs</option>
+      </select></label>
+    <label class="mk-field"><span>Surprises</span>
+      <select class="mk-select" id="mk-noise">
+        <option value="low">Few</option><option value="normal" selected>Some</option><option value="high">Lots</option>
+      </select></label>
+    <label class="mk-field"><span>Speed</span>
+      <select class="mk-select" id="mk-speed-setup">
+        <option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option><option value="instant">Instant</option>
+      </select></label>
+  </div>
+  <div class="mk-go-row">
+    <p class="mk-count muted" id="mk-count"></p>
+    <button type="button" class="mk-btn mk-btn-go" id="mk-start">Enter draft room</button>
+  </div>
+  <p class="wl-sources">Starting order: <a href="{{ mock.sources.order.url }}" rel="noopener">{{ mock.sources.order.name }}</a>'s projection as of {{ mock.as_of }}, with traded picks under the team that owns them now.
+    Players: the same consensus as the <a href="{{ url_for('watch_list', year=mock.year) }}">watch list</a> ({{ mock.sources.players }}), {{ mock.players|length }} deep.
+    Team needs: {% for s in mock.sources.needs %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{{ ' and ' if not loop.last }}{% endfor %}.</p>
+</section>
+
+{# ---------------- draft room ---------------- #}
+<section id="mk-room" class="mk-room" hidden>
+  <aside class="mk-board" aria-label="Draft order">
+    <div class="panel-head"><h2>Draft order</h2></div>
+    <ol class="mk-board-list" id="mk-board-list"></ol>
+  </aside>
+  <div class="mk-main">
+    <div class="mk-clock" id="mk-clock" aria-live="polite"></div>
+    <div class="mk-controls">
+      <button type="button" class="mk-btn" id="mk-pause">Pause</button>
+      <button type="button" class="mk-btn" id="mk-auto" hidden>Auto-pick for me</button>
+      <button type="button" class="mk-btn" id="mk-undo" hidden>Undo my last pick</button>
+      <label class="mk-field mk-field-inline"><span>Speed</span>
+        <select class="mk-select" id="mk-speed">
+          <option value="slow">Slow</option><option value="normal">Normal</option><option value="fast">Fast</option><option value="instant">Instant</option>
+        </select></label>
+      <button type="button" class="mk-btn mk-btn-quiet" id="mk-quit">Exit draft</button>
+    </div>
+    <section class="panel mk-avail-panel">
+      <div class="panel-head">
+        <h2>Available players</h2>
+        <span class="stat" id="mk-avail-count"></span>
+      </div>
+      <div class="mk-filter-row">
+        <div class="pos-tabs mk-filter" id="mk-filter" role="group" aria-label="Position"></div>
+        <input type="search" class="mk-search" id="mk-search" placeholder="Search players or schools" aria-label="Search players or schools">
+      </div>
+      <div class="table-scroll mk-avail-scroll">
+        <table class="rank-table" id="mk-avail">
+          <thead><tr>
+            <th class="num" title="Consensus rank">Rk</th><th>Player</th><th>Pos</th><th class="mk-hide-sm">School</th>
+            <th class="mk-hide-sm" title="Years in college">Yr</th><th class="num mk-hide-sm">Ht</th><th class="num mk-hide-sm">Wt</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+
+{# ---------------- results ---------------- #}
+<section id="mk-results" class="panel mk-results" hidden>
+  <div class="panel-head mk-head">
+    <h2>Draft complete</h2>
+    <div class="mk-actions">
+      <button type="button" class="mk-btn" id="mk-copy">Copy picks</button>
+      <button type="button" class="mk-btn" id="mk-again">Draft again</button>
+      <button type="button" class="mk-btn mk-btn-quiet" id="mk-change">Change teams or settings</button>
+    </div>
+  </div>
+  <div class="pos-tabs mk-result-tabs" id="mk-result-tabs"></div>
+  <div id="mk-result-body"></div>
+</section>
+
+</div>
+<script id="mock-data" type="application/json">{{ mock|tojson }}</script>
+<script src="{{ url_for('static', filename='mock.js') }}"></script>
+{% endblock %}
